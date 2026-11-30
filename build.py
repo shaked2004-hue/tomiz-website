@@ -403,7 +403,7 @@ open(os.path.join(ROOT, 'files/tomiz-club-events.ics'), 'w', encoding='utf-8', n
 # ---- club members area: /club/login/ and /club/account/ (no site nav, always noindex, not in the sitemap) ----
 # Draft until approved: a draft banner shows even in a --live build. The auth endpoint (src/club-members/endpoint.txt or
 # TOMIZ_CLUB_AUTH) is a server that checks members and sends login codes; with none set the pages run in demo mode.
-CLUB_DRAFT = True
+CLUB_DRAFT = False
 CLUB_AUTH = os.environ.get('TOMIZ_CLUB_AUTH', '') or (read('club-members/endpoint.txt').strip() if os.path.exists(os.path.join(SRC, 'club-members/endpoint.txt')) else '')
 CLUB_PAGES = {
     'login': ('/club/login/', 'כניסה לאזור החברות · TomiZ Club', 'כניסה לאזור החברות של TomiZ Club.'),
