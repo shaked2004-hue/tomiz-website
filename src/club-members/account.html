@@ -46,12 +46,26 @@
     </div>
   </section>
 
-  <section class="wb-sec cm-manage">
+  <section class="wb-sec cm-manage" aria-labelledby="cm-manage-h">
     <div class="wrap narrow">
-      <details>
-        <summary>ניהול המנוי וביטול</summary>
-        <p>אפשר לבטל בכל רגע, בלי התחייבות. הביטול נכנס לתוקף תוך 3 ימי עסקים, לא יהיו חיובים נוספים, והמנוי נשאר בתוקף עד סוף החודש ששולם. כל הפרטים ב<a href="/club/terms/">תקנון</a>.</p>
-        <p>שינוי כרטיס אשראי או ביטול: <a data-href="supportUrl" target="_blank" rel="noopener">כתבי לי בווטסאפ</a>.</p>
-      </details>
+      <div class="cm-manage-box">
+        <h2 id="cm-manage-h">ניהול המנוי וביטול</h2>
+        <div id="cm-cancel-start">
+          <p>אפשר לבטל בכל רגע, בלי התחייבות ובלי לתת הסבר. אחרי הביטול לא יהיו חיובים נוספים, והמנוי נשאר בתוקף עד סוף החודש ששולם. כל הפרטים ב<a href="/club/terms/">תקנון</a>.</p>
+          <button class="wb-btn ghost" type="button" id="cm-cancel-open">ביטול המנוי</button>
+        </div>
+        <div id="cm-cancel-confirm" hidden>
+          <p><b>לבטל את המנוי?</b> לא יהיו חיובים נוספים, והגישה לאזור החברות ולקבוצה נשארת עד סוף החודש ששולם.</p>
+          <div class="cm-cancel-row">
+            <button class="wb-btn" type="button" id="cm-cancel-yes">כן, לבטל את המנוי</button>
+            <button class="wb-btn ghost" type="button" id="cm-cancel-no">לא, אני נשארת</button>
+          </div>
+        </div>
+        <div id="cm-cancel-done" hidden tabindex="-1">
+          <p><b>המנוי בוטל.</b> שלחנו לך מייל אישור. לא יהיו חיובים נוספים, והגישה נשארת עד סוף החודש ששולם. תודה שהיית איתנו.</p>
+        </div>
+        <div class="wb-note" id="cm-cancel-note" role="alert" tabindex="-1"></div>
+        <p class="cm-manage-help">שינוי כרטיס אשראי או שאלה: <a data-href="supportUrl" target="_blank" rel="noopener">כתבי לי בווטסאפ</a>.</p>
+      </div>
     </div>
   </section>

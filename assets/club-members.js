@@ -8,6 +8,7 @@
 //   action=me            token                 -> {ok:true, member:{...}, club:{...}} | {ok:false, error:'auth'}
 //   action=update        token, name, phone, business -> {ok:true}
 //   action=logout        token                 -> {ok:true}
+//   action=cancel        token                 -> {ok:true}   (marks the cancel request, emails the member and shaked)
 // With no endpoint set, the pages run in demo mode with sample data (code 123456) and say so on screen.
 const API = window.TOMIZ_CLUB_AUTH || '';
 const DEMO = !API;
@@ -50,7 +51,8 @@ async function demo(action, data) {
   await wait(600);
   if (action === 'verify') return data.code === '123456' ? { ok: true, token: 'demo' } : { ok: false, error: 'bad-code' };
   if (action === 'me') { const m = { ...SAMPLE.member, ...(store.get()?.demo || {}) }; return { ok: true, member: m, club: SAMPLE.club }; }
-  if (action === 'update') { const s = store.get() || {}; s.demo = { name: data.name, phone: data.phone, business: data.business }; store.set(s); }
+  if (action === 'cancel') { const s = store.get() || {}; s.demo = { ...(s.demo || {}), cancelRequestedAt: new Date().toISOString().slice(0, 10) }; store.set(s); }
+  if (action === 'update') { const s = store.get() || {}; s.demo = { ...(s.demo || {}), name: data.name, phone: data.phone, business: data.business }; store.set(s); }
   return { ok: true };
 }
 
@@ -188,6 +190,7 @@ function fieldError(el, msg) {
     });
     const pill = app.querySelector('.cm-pill');
     if (pill) pill.classList.toggle('off', m.status !== 'active');
+    showCancelled(!!m.cancelRequestedAt);
     const f = document.getElementById('cm-profile');
     if (f) { f.name.value = m.name || ''; f.phone.value = m.phone || ''; f.business.value = m.business || ''; }
   }
@@ -211,6 +214,31 @@ function fieldError(el, msg) {
     catch (e) { btn.textContent = T.copyFail; }
     setTimeout(() => { btn.textContent = label; }, 2200);
   }));
+
+
+  // my account: self-cancel (one click + confirm; no form, no reason asked)
+  function showCancelled(on, focus) {
+    const st = document.getElementById('cm-cancel-start'), cf = document.getElementById('cm-cancel-confirm'), dn = document.getElementById('cm-cancel-done');
+    if (!st) return;
+    st.hidden = on; cf.hidden = true; dn.hidden = !on;
+    if (on && focus) dn.focus();
+  }
+  const cOpen = document.getElementById('cm-cancel-open');
+  if (cOpen) {
+    const cf = document.getElementById('cm-cancel-confirm'), yes = document.getElementById('cm-cancel-yes'), no = document.getElementById('cm-cancel-no'), cn = document.getElementById('cm-cancel-note');
+    cOpen.addEventListener('click', () => { document.getElementById('cm-cancel-start').hidden = true; cf.hidden = false; yes.focus(); });
+    no.addEventListener('click', () => { cf.hidden = true; document.getElementById('cm-cancel-start').hidden = false; cOpen.focus(); });
+    yes.addEventListener('click', async () => {
+      cn.textContent = '';
+      busy(yes, true);
+      try {
+        const r = await call('cancel', { token: s.token });
+        if (!r.ok) { out(); return; }
+        showCancelled(true, true);
+      } catch (err) { cn.textContent = T.fail; cn.focus(); }
+      finally { busy(yes, false); }
+    });
+  }
 
   // my account: profile form
   const f = document.getElementById('cm-profile');
