@@ -258,7 +258,7 @@ HEB_DAYS = ['שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'ש�
 HEB_MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר']
 M = CLUB['members_path']
 WA = lambda text: 'https://wa.me/' + CLUB['wa_number'] + '?' + urllib.parse.urlencode({'text': text})
-PAY = CLUB['pay_url'] or '#join'
+PAY = CLUB['pay_url'].replace('&', '&amp;') or '#join'
 
 def ev_times(e):
     d = _dt.date.fromisoformat(e['date']); h, m = map(int, e['start'].split(':'))
