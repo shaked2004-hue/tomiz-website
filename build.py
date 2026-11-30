@@ -387,7 +387,7 @@ def sales_page(body, title, desc, path, members=None):
 <body class="cl">
 <a class="skip" href="#main">דילוג לתוכן</a>
 {banner}{body}
-{hook}<script>window.TOMIZ_CLUB={json.dumps({'price': CLUB.get('price', 69), 'pass_params': CLUB.get('pay_pass_params', False)})}</script>
+{hook}<script>window.TOMIZ_CLUB={json.dumps({'price': CLUB.get('price', 69), 'pass_params': CLUB.get('pay_pass_params', False), 'join_hook': CLUB.get('join_hook', '')})}</script>
 <script src="/assets/club.js" defer></script>
 </body>
 </html>
