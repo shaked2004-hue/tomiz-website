@@ -101,6 +101,23 @@
   });
 
   if (document.querySelector('[data-page="thanks"]')) {
+    // Hyp sends the buyer here with the payment details in the address (Id, CCode=0 for approved, name, email...).
+    // Pass them to Make once per transaction: it adds the member and sends the welcome email.
+    const id = q.get('Id');
+    if (CFG.join_hook && id && q.get('CCode') === '0') {
+      let done = '';
+      try { done = localStorage.getItem('tomiz_club_join') || ''; } catch (e) {}
+      if (done !== id) {
+        const body = new URLSearchParams(location.search);
+        body.set('qs', location.search.slice(1, 1500));
+        body.set('src', src.src || src.utm_source || 'direct');
+        if (src.utm_campaign) body.set('campaign', src.utm_campaign);
+        body.set('page', location.pathname);
+        fetch(CFG.join_hook, { method: 'POST', mode: 'no-cors', body, keepalive: true })
+          .then(() => { try { localStorage.setItem('tomiz_club_join', id); } catch (e) {} })
+          .catch(() => {});
+      }
+    }
     let sent = 0;
     try { sent = +localStorage.getItem('tomiz_club_purchase') || 0; } catch (e) {}
     if (Date.now() - sent > 25 * 864e5) { // one Purchase per browser per month, so refreshes don't double count

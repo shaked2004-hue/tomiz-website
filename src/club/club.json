@@ -1,5 +1,5 @@
 {
-  "_note": "TomiZ Club data. Edit here, then run build.py --live. pay_url / wa_group empty = not connected yet. pay_pass_params: true appends ?src and utm_* from the page address to pay_url (turn on only after Hyp confirms its link accepts extra parameters). Members area content lives in src/club-members/content.json.",
+  "_note": "TomiZ Club data. Edit here, then run build.py --live. pay_url / wa_group empty = not connected yet. pay_pass_params: true appends ?src and utm_* from the page address to pay_url (turn on only after Hyp confirms its link accepts extra parameters). Members area content lives in src/club-members/content.json. join_hook: the Make scenario \"TomiZ Club – הצטרפות ומייל ברוכה הבאה\" that the thanks page sends Hyp's payment details to (adds the member, sends the welcome email).",
   "members_path": "/club/login/",
   "pay_url": "https://pay.hyp.co.il/cgi-bin/yaadpay/yaadpay3ds.pl?Amount=69&Coin=1&FixTash=False&HK=True&Info=%EE%F0%E5%E9%20%E7%E5%E3%F9%E9%20%EC-TomiZ%20Club&Masof=4502559232&MoreData=True&OnlyOnApprove=True&PageLang=HEB&Postpone=False&ShowEngTashText=True&Tash=999&UTF8out=True&action=pay&freq=1&sendemail=True&tmp=3&signature=d9c2da469e32c34dd65a339c3f2f3fcc9d8f8ceffe7f05bff24eefe83e54e7b6",
   "wa_group": "https://chat.whatsapp.com/EdYQQcbtJ499RXZ2f8Lkrb",
@@ -35,5 +35,6 @@
   ],
   "recordings": [],
   "price": 69,
-  "pay_pass_params": false
+  "pay_pass_params": false,
+  "join_hook": "https://hook.eu1.make.com/su2woqjcirept2lh2qe5772qpcgpj9lt"
 }
