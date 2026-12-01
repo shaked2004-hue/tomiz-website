@@ -89,6 +89,8 @@
 .wb-host .ws-collage figure{padding:3px;border-radius:5px;box-shadow:3px 3px 0 var(--ink)}
 .wb-host .ws-collage figcaption{display:none}
 .wb-host h2{font-size:22px}
+.ws-cash{font-size:16px;font-weight:500;margin-top:8px}
+.ws-cash a{color:var(--pink);font-weight:800}
 .ws-kit big{font-size:64px}
 .wb-host p:not(.wb-eyebrow){font-size:15px;margin-top:6px}
 .wb-host .wb-eyebrow{margin:0}
@@ -177,7 +179,8 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
     <div class="wb-reg-text">
       <h2>שמרו לי <mark>מקום</mark></h2>
             <p>ספרו לי איזה תהליך הייתם רוצים לייעל, ואתאים את התרגולים.</p>
-            <p class="ws-price">תשלום: ביט, העברה בנקאית או מזומן. פרטים יישלחו אחרי ההרשמה.</p>
+            <p class="ws-price">200 ₪ בתשלום מאובטח בכרטיס אשראי. אחרי מילוי הפרטים עוברים ישר לתשלום.</p>
+            <p class="ws-cash">מעדיפים לשלם במזומן? <a href="https://wa.me/972525012413?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%A7%D7%93%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%99%D7%A8%D7%A9%D7%9D%20%D7%9C%D7%A1%D7%93%D7%A0%D7%94%20%D7%94%D7%9E%D7%AA%D7%A7%D7%93%D7%9E%D7%AA%20%D7%91-25.12%20%D7%95%D7%9C%D7%A9%D7%9C%D7%9D%20%D7%91%D7%9E%D7%96%D7%95%D7%9E%D7%9F" target="_blank" rel="noopener">כתבו לי בוואטסאפ</a></p>
           </div>
     <form id="reg" class="wb-form" novalidate data-source="סדנת AI מתקדמת 25.12 · גבת">
       <div class="wb-field">
@@ -201,8 +204,8 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
       </div>
       <div class="hp" aria-hidden="true"><label for="r-web">אתר<input id="r-web" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="consent" for="r-ok"><input id="r-ok" name="marketing" type="checkbox"> אשמח לקבל מ-TomiZ טיפים פרקטיים ל-AI ועדכונים על סדנאות (לא חובה, אפשר להסיר בכל רגע)</label>
-      <button class="wb-btn" type="submit">שמרו לי מקום</button>
-      <p class="wb-legal">נשתמש בפרטים כדי לחזור אליכם עם פרטי התשלום ולשלוח הנחיות הכנה ותזכורת לפני הסדנה. פרטים נוספים ב<a href="/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</p>
+      <button class="wb-btn" type="submit">המשך לתשלום</button>
+      <p class="wb-legal">נשתמש בפרטים כדי לשלוח לכם אישור הרשמה, הנחיות הכנה ותזכורת לפני הסדנה. פרטים נוספים ב<a href="/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</p>
       <div class="wb-note" id="reg-note" role="alert" tabindex="-1"></div>
     </form>
     <div class="wb-form ws-done" id="reg-done" hidden style="display:none" tabindex="-1">
@@ -221,6 +224,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
 
 </main>
 <script>window.TOMIZ_WORKSHOP_WEBHOOK="https://hook.eu1.make.com/44cdo9onnfncceyevc7yseovxt4h375t"</script>
+<script>window.TOMIZ_PAY_URL=""</script>
 <script>
 // Workshop sign-up: posts to the site's Make webhook (source names the workshop), then shows the thank-you card in place.
 (function () {
@@ -231,7 +235,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
     email: 'נא למלא כתובת אימייל תקינה, למשל ⁦name@gmail.com⁩.',
     off: 'ההרשמה עדיין לא מחוברת. אפשר להירשם בינתיים במייל: ⁦office@tomizs.com⁩',
     fail: 'אופס, ההרשמה לא נשלחה. בדקו את החיבור לאינטרנט ונסו שוב. אם זה ממשיך, כתבו לי: ⁦office@tomizs.com⁩',
-    sending: 'שומרים לכם מקום...'
+    sending: 'מעבירים אתכם לתשלום...'
   };
   const form = document.getElementById('reg');
   if (!form) return;
@@ -257,6 +261,12 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
     el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(name); });
   });
   const finish = () => {
+    if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: 'ai-agents-workshop-2026-12-25', value: 200, currency: 'ILS' });
+    const PAY = window.TOMIZ_PAY_URL || '';
+    if (PAY) {
+      try { localStorage.setItem('tomiz_ws_2512', JSON.stringify({ name: form.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(), at: Date.now() })); } catch (e) {}
+      location.href = PAY; return;
+    }
     form.hidden = true; form.style.display = 'none'; done.hidden = false; done.style.display = 'grid'; done.focus();
     if (window.fbq) fbq('track', 'Lead', { content_name: 'ai-agents-workshop-2026-12-25' });
   };
