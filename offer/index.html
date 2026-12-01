@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הטבת משתתפי הוובינר | TomiZ</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="הטבת משתתפי הוובינר | TomiZ">
+<meta property="og:url" content="https://tomizs.com/offer/">
+<meta property="og:image" content="https://tomizs.com/assets/og.png">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap">
+<style>
+/* VOICE: warm, confident, practical — a follow-up from the webinar host
+   IDEA: the "new employee" badge from the webinar; the offer is the onboarding
+   PICTURE: swinging ID badge with skill / scheduled task / agent bubbles
+   COLOUR and TYPE: TomiZ deep green, cream, pink accent; Rubik
+   LAYOUT: green hero with countdown, recap, 3 tracks, how it works, Club, contact */
+:root{color-scheme:light;--g:#2D5A52;--gd:#244A43;--c:#F9F7F2;--p:#E94E77;--soft:#4F716B;--mint:#D3E2DE;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--c);color:var(--g);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:900}
+h3{font-size:24px;font-weight:800}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:999px;font:800 18px Rubik,Arial,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+.btn.pk{background:var(--p);color:#fff}.btn.gr{background:var(--g);color:var(--c)}.btn.cr{background:var(--c);color:var(--g)}
+.btn.ghost{background:transparent;border:2px solid currentColor}
+/* hero */
+.hero{background:var(--g);color:var(--c);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;position:relative}
+.orb{position:absolute;border-radius:50%;background:var(--p)}
+.logo{width:210px;display:block;margin-bottom:34px}
+.pill{display:inline-block;border:2px solid var(--p);border-radius:999px;padding:6px 20px;font-weight:700;font-size:16px}
+.hero h1{font-size:clamp(40px,6vw,76px);font-weight:900;margin:22px 0 18px}
+.hero h1 span{background:var(--p);border-radius:16px;padding:0 14px;color:#fff}
+.lede{font-size:20px;color:var(--mint);max-width:560px}.lede b{color:var(--c)}
+.count{display:flex;gap:12px;margin:30px 0;flex-wrap:wrap}
+.count div{background:rgba(249,247,242,.1);border:1px solid rgba(249,247,242,.25);border-radius:18px;padding:12px 18px;min-width:86px;text-align:center}
+.count b{display:block;font-size:34px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.count small{font-size:14px;color:var(--mint)}
+.ends{font-size:15px;color:var(--mint);margin-bottom:26px}
+.pic{position:relative;aspect-ratio:480/600;max-width:420px;justify-self:center;width:100%}
+.pic svg{width:100%;height:100%;display:block}
+.bub{position:absolute;padding:10px 20px;border-radius:999px;background:rgba(249,247,242,.14);border:2px solid rgba(249,247,242,.45);font-weight:800;color:var(--c);white-space:nowrap;animation:bob 4s ease-in-out infinite alternate}
+.b1{top:30%;right:-6%}.b2{top:8%;left:-4%;animation-duration:5s}.b3{bottom:14%;left:0;animation-duration:4.5s}
+@keyframes bob{to{transform:translateY(-12px)}}
+.swing{transform-origin:240px 0;animation:sw 4.5s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+/* recap */
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+.lv{background:var(--w);border-radius:28px;padding:28px;box-shadow:0 10px 32px rgba(45,90,82,.08)}
+.lv .ic{width:60px;height:60px;border-radius:50%;background:var(--p);display:grid;place-items:center;margin-bottom:18px}
+.lv .ic svg{width:30px;height:30px}
+.lv p{color:var(--soft);margin-top:8px}
+.lv.top{background:var(--g);color:var(--c)}.lv.top p{color:var(--mint)}.lv.top .ic{background:var(--c)}
+/* tracks */
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px;align-items:stretch}
+.tr{background:var(--w);border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 32px rgba(45,90,82,.08)}
+.tr.hot{background:var(--g);color:var(--c);transform:translateY(-10px);box-shadow:0 0 0 6px rgba(233,78,119,.25),0 18px 40px rgba(45,90,82,.25)}
+.tag{align-self:flex-start;font-size:14px;font-weight:700;border-radius:999px;padding:4px 14px;border:2px solid var(--p)}
+.tr.hot .tag{background:var(--c);color:var(--g);border-color:var(--c)}
+.tr ul{margin:4px 0 0;padding:0 20px 0 0;color:var(--soft)}.tr.hot ul{color:var(--mint)}
+.tr li{margin:4px 0}
+.price{margin-top:auto;padding-top:14px;border-top:2px solid rgba(45,90,82,.1)}.tr.hot .price{border-top-color:rgba(249,247,242,.2)}
+.was{font-size:15px;color:var(--soft);text-decoration:line-through}.tr.hot .was{color:var(--mint)}
+.now{font-size:44px;font-weight:900;line-height:1.1;white-space:nowrap}
+.save{font-size:15px;font-weight:700;color:var(--p)}.tr.hot .save{color:#F7C6D3}
+.tr .btn{width:100%;margin-top:8px}
+.note{margin-top:22px;color:var(--soft);font-size:15px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px;counter-reset:s}
+.st{border-top:4px solid var(--p);padding-top:18px}
+.st b{display:block;font-size:20px;margin-bottom:6px}.st p{color:var(--soft)}
+/* club */
+.club{background:var(--g);color:var(--c)}
+.club .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.club h2 span{background:var(--p);color:#fff;border-radius:14px;padding:0 12px}
+.club ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.club li{display:flex;gap:12px;align-items:center;color:var(--mint)}
+.club li i{width:12px;height:12px;border-radius:50%;background:var(--p);flex:none}
+.pass{background:var(--c);color:var(--g);border-radius:30px;padding:30px;transform:rotate(-4deg);box-shadow:0 24px 60px rgba(0,0,0,.25);max-width:440px;justify-self:center;width:100%}
+.pass .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pass img{width:150px}.pass .m{background:var(--g);color:var(--c);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;letter-spacing:2px}
+.pass .chip{width:58px;height:42px;border-radius:10px;background:var(--p);margin:26px 0}
+.pass .n{font-size:30px;font-weight:900}.pass .pr{font-size:44px;font-weight:900;color:var(--p);line-height:1.1}
+.pass small{color:var(--soft)}
+/* contact */
+.contact{text-align:center}
+.contact .box{background:var(--w);border-radius:30px;padding:clamp(28px,4vw,48px);max-width:760px;margin:26px auto 0;box-shadow:0 10px 32px rgba(45,90,82,.08)}
+.mail{font-size:clamp(22px,3vw,30px);font-weight:800;direction:ltr;display:inline-block;margin:10px 0 18px}
+.faq{max-width:760px;margin:40px auto 0;text-align:start}
+details{border-bottom:2px solid rgba(45,90,82,.12);padding:16px 0}
+summary{font-weight:800;font-size:19px;cursor:pointer;min-height:32px}
+details p{color:var(--soft);margin-top:8px}
+footer{background:var(--gd);color:var(--mint);text-align:center;padding:30px 18px;font-size:15px}
+footer img{width:150px;display:block;margin:0 auto 10px}
+@media(max-width:860px){.hero .wrap,.club .wrap{grid-template-columns:minmax(0,1fr)}.pic{max-width:320px}.levels,.tracks,.steps{grid-template-columns:minmax(0,1fr)}.tr.hot{transform:none}}
+@media(prefers-reduced-motion:reduce){.bub,.swing{animation:none}}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1639309097614341');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
+/></noscript>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="orb" style="width:360px;height:360px;left:-140px;top:-160px"></div>
+  <div class="wrap">
+    <div>
+      <img class="logo" src="/offer/logo-light.png" alt="TomiZ Unboxing Knowledge">
+      <span class="pill">למשתתפי הוובינר ״תפסיקו לעבוד בשביל ה-AI״</span>
+      <h1>שה-AI יעבוד <span>אצלכם</span> בעסק</h1>
+      <p class="lede"><b>ראיתם בוובינר סקיל, משימה מתוזמנת וסוכן.</b> עכשיו בונים אותם יחד, על התהליכים שלכם, בליווי אישי ובמחיר מיוחד למשתתפים.</p>
+      <div class="count" id="count" aria-live="polite">
+        <div><b id="cd">0</b><small>ימים</small></div>
+        <div><b id="ch">0</b><small>שעות</small></div>
+        <div><b id="cm">0</b><small>דקות</small></div>
+      </div>
+      <p class="ends" id="ends">ההטבה בתוקף עד 8.12, בלי הגבלת מקומות.</p>
+      <a class="btn pk" href="#tracks">לבחירת מסלול</a>
+    </div>
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 480 680"><g class="swing">
+        <path d="M185 0 L240 150 L295 0" fill="none" stroke="#E94E77" stroke-width="12" stroke-linejoin="round"/>
+        <rect x="222" y="138" width="36" height="44" rx="8" fill="#F9F7F2"/>
+        <rect x="60" y="170" width="360" height="480" rx="36" fill="#F9F7F2"/>
+        <rect x="60" y="170" width="360" height="110" rx="36" fill="#244A43"/><rect x="60" y="236" width="360" height="44" fill="#244A43"/>
+        <rect x="200" y="192" width="80" height="14" rx="7" fill="#F9F7F2" opacity=".8"/>
+        <circle cx="240" cy="335" r="72" fill="#fff" stroke="#E94E77" stroke-width="5"/>
+        <polygon points="196,335 276,292 276,378" fill="none" stroke="#2D5A52" stroke-width="5" stroke-linejoin="round"/>
+        <g stroke="#E94E77" stroke-width="4"><line x1="196" y1="335" x2="252" y2="332"/><line x1="242" y1="310" x2="252" y2="332"/><line x1="252" y1="332" x2="238" y2="356"/><line x1="252" y1="332" x2="268" y2="330"/></g><circle cx="252" cy="332" r="6" fill="#E94E77"/>
+        <rect x="150" y="438" width="180" height="22" rx="11" fill="#2D5A52"/>
+        <rect x="120" y="478" width="240" height="14" rx="7" fill="#2D5A52" opacity=".25"/><rect x="150" y="506" width="180" height="14" rx="7" fill="#2D5A52" opacity=".25"/>
+        <circle cx="124" cy="566" r="13" fill="#E94E77"/><path d="M118 566 L123 571 L131 561" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="150" y="559" width="210" height="14" rx="7" fill="#2D5A52" opacity=".2"/>
+        <circle cx="124" cy="606" r="13" fill="#E94E77"/><path d="M118 606 L123 611 L131 601" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="150" y="599" width="170" height="14" rx="7" fill="#2D5A52" opacity=".2"/>
+      </g></svg>
+      <span class="bub b1">סקיל</span><span class="bub b2">משימה מתוזמנת</span><span class="bub b3">סוכן</span>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>מה ראינו בוובינר, ועכשיו אצלכם</h2>
+    <div class="levels" id="levels"></div>
+  </div>
+</section>
+
+<section class="band" id="tracks" style="padding-top:0">
+  <div class="wrap">
+    <h2>3 מסלולי ליווי אישי</h2>
+    <div class="tracks" id="trackList"></div>
+    <p class="note">המחירים המוזלים בתוקף למשתתפי הוובינר עד 8.12. לא בטוחים איזה מסלול מתאים? בחרו ״לשיחת התאמה״ ונחליט יחד.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>איך זה עובד</h2>
+    <div class="steps">
+      <div class="st"><b>1. בוחרים מסלול</b><p>לפי כמה תהליכים אתם רוצים להעביר ל-AI.</p></div>
+      <div class="st"><b>2. שיחת התאמה קצרה</b><p>מבינים מה הכי גוזל לכם זמן, ומתכננים מה בונים קודם.</p></div>
+      <div class="st"><b>3. בונים יחד</b><p>סקילים, משימות מתוזמנות וסוכנים, על התהליכים האמיתיים של העסק.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band club" id="club">
+  <div class="wrap">
+    <div>
+      <span class="pill">חדש</span>
+      <h2 style="margin-top:18px">TomiZ <span>Club</span></h2>
+      <p class="lede" style="margin-top:14px">קהילה חיה לבעלי עסקים שרוצים להפסיק לעבוד בשביל ה-AI, ולגרום לו לעבוד בשבילם.</p>
+      <ul>
+        <li><i></i>מפגש לייב כל שבועיים</li>
+        <li><i></i>כלים מעשיים שאפשר ליישם מיד בעסק</li>
+        <li><i></i>קבוצה לשאול, לשתף ולהתייעץ</li>
+      </ul>
+      <a class="btn cr" href="#contact" data-pick="TomiZ Club, מסלול מייסדים" style="margin-top:28px">להצטרפות במסלול מייסדים</a>
+    </div>
+    <div class="pass">
+      <div class="row"><img src="/offer/logo-dark.png" alt="TomiZ"><span class="m">CLUB MEMBER</span></div>
+      <div class="chip"></div>
+      <p class="n">מסלול מייסדים</p>
+      <p class="pr">69 ₪</p>
+      <small>במחיר קבוע למצטרפים הראשונים</small>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>מתחילים</h2>
+    <div class="box">
+      <p id="picked" style="font-weight:700">כתבו לי באיזה מסלול בחרתם, ואחזור אליכם לתיאום.</p>
+      <span class="mail">office@tomizs.com</span><br>
+      <button class="btn pk" id="copy" type="button">העתקת כתובת המייל</button>
+      <p id="copied" style="color:var(--soft);margin-top:12px;min-height:26px" aria-live="polite"></p>
+    </div>
+    <div class="faq">
+      <details><summary>עד מתי ההטבה בתוקף?</summary><p>עד 8.12, שבוע מיום הוובינר, ובלי הגבלת מקומות.</p></details>
+      <details><summary>לא בטוחים איזה מסלול מתאים לכם?</summary><p>כתבו לי מה הכי גוזל לכם זמן בעסק, ונבחר יחד את המסלול שמתאים.</p></details>
+      <details><summary>מה ההבדל בין הליווי לבין TomiZ Club?</summary><p>הליווי הוא עבודה אישית על התהליכים של העסק שלכם. הקלאב הוא קהילה עם מפגש לייב כל שבועיים, כלים מעשיים וקבוצה לשאלות.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="/offer/logo-light.png" alt="TomiZ">
+  tomizs.com · office@tomizs.com
+</footer>
+
+<script>
+{
+  const ic = {
+    bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="#F9F7F2" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="#F9F7F2" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="#E94E77" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>'
+  };
+  const levels = [
+    ['bolt', 'סקיל', 'מלמדים את Claude משימה פעם אחת, ומשתמשים בה תמיד.', ''],
+    ['clock', 'משימה מתוזמנת', 'עבודה שחוזרת רצה לבד, ביום ובשעה שקבעתם.', ''],
+    ['home', 'סוכן', 'פרויקט עם ידע על העסק, תזמון וגבולות גזרה ברורים.', ' top']
+  ];
+  document.getElementById('levels').innerHTML = levels.map(([i, t, d, c]) =>
+    `<div class="lv${c}"><div class="ic">${ic[i]}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const tracks = [
+    {name: 'מפגש ממוקד', len: 'מפגש אחד של שעתיים', items: ['משימה אחת שהכי גוזלת לכם זמן', 'יוצאים עם סקיל או משימה מתוזמנת שעובדת'], was: '1,180', now: '826', save: '30% הנחה', hot: false},
+    {name: 'שני מפגשים', len: 'שני מפגשים של שעתיים', items: ['בונים יחד סוכן ראשון לעסק', 'פרויקט, ידע, תזמון וגבולות גזרה'], was: '2,360', now: '1,652', save: '30% הנחה', hot: true},
+    {name: 'ליווי מלא', len: 'ארבעה מפגשים של שעתיים', items: ['סקילים, משימות מתוזמנות וסוכנים', 'לתהליכים המרכזיים בעסק'], was: '4,720', now: '3,776', save: '20% הנחה', hot: false}
+  ];
+  document.getElementById('trackList').innerHTML = tracks.map(t => `
+    <div class="tr${t.hot ? ' hot' : ''}">
+      ${t.hot ? '<span class="tag">מומלץ</span>' : `<span class="tag">${t.len}</span>`}
+      <h3>${t.name}</h3>
+      ${t.hot ? `<p style="color:var(--mint)">${t.len}</p>` : ''}
+      <ul>${t.items.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="price"><span class="was">${t.was} ₪</span> <span class="save">${t.save}</span><div class="now">${t.now} ₪</div></div>
+      <a class="btn ${t.hot ? 'pk' : 'gr'}" href="#contact" data-pick="${t.name}">אני רוצה את המסלול הזה</a>
+      <a class="btn ghost" href="#contact" data-pick="שיחת התאמה">לשיחת התאמה</a>
+    </div>`).join('');
+
+  const picked = document.getElementById('picked');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-pick]');
+    if (a) picked.textContent = `בחרתם: ${a.dataset.pick}. כתבו לי במייל, ואחזור אליכם לתיאום.`;
+  });
+
+  const copied = document.getElementById('copied');
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('office@tomizs.com'); copied.textContent = 'הכתובת הועתקה.'; }
+    catch { copied.textContent = 'אפשר להעתיק את הכתובת שמופיעה למעלה.'; }
+  });
+
+  const end = new Date('2026-12-08T23:59:59+02:00').getTime();
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const ms = end - Date.now();
+    if (ms <= 0) {
+      document.getElementById('count').hidden = true;
+      document.getElementById('ends').textContent = 'תקופת ההטבה הסתיימה. אפשר עדיין לכתוב לי לפרטים.';
+      return;
+    }
+    document.getElementById('cd').textContent = Math.floor(ms / 864e5);
+    document.getElementById('ch').textContent = pad(Math.floor(ms / 36e5) % 24);
+    document.getElementById('cm').textContent = pad(Math.floor(ms / 6e4) % 60);
+  };
+  tick(); setInterval(tick, 30000);
+}
+</script>
+</body>
+</html>
