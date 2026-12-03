@@ -264,7 +264,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
     if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: 'ai-agents-workshop-2026-12-25', value: 200, currency: 'ILS' });
     const PAY = window.TOMIZ_PAY_URL || '';
     if (PAY) {
-      try { localStorage.setItem('tomiz_ws_2512', JSON.stringify({ name: form.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(), at: Date.now() })); } catch (e) {}
+      try { localStorage.setItem('tomiz_purchase', JSON.stringify({ product: 'ws-2512', name: form.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(), at: Date.now() })); } catch (e) {}
       location.href = PAY; return;
     }
     form.hidden = true; form.style.display = 'none'; done.hidden = false; done.style.display = 'grid'; done.focus();
