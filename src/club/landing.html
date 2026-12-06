@@ -3,11 +3,11 @@
     {{TOP}}
     <div class="cl-hero-grid">
       <div>
-        <span class="cl-tag"><i></i>קהילה חיה לבעלי עסקים · נפתחת עכשיו</span>
+        <span class="cl-tag"><i></i>מפגש פתיחה חינם · רביעי 9.12 · 10:00</span>
         <h1>המקום שבו ה-AI <mark>מתחיל לעבוד בשבילכם</mark></h1>
         <p class="cl-lead">קהילה לבעלי עסקים שרוצים לחסוך שעות עבודה, בלי עוד קורס שנשאר במגירה. כלים שמיישמים באותו שבוע, מפגש לייב כל שבועיים, ומישהי שעונה לכם כשנתקעים.</p>
-        <a class="cl-btn" id="hero-cta" href="{{PAY}}">אני רוצה להצטרף <small>· 69 ₪ לחודש</small></a>
-        <p class="cl-fine">מחיר מייסדים שנשאר שלכם · בלי התחייבות</p>
+        <a class="cl-btn" id="hero-cta" href="#free">שמרו לי מקום במפגש החינמי</a>
+        <p class="cl-fine">המפגש הראשון פתוח לכולם, בחינם ב-Teams · או <a href="{{PAY}}">להצטרף כבר עכשיו ב-69 ₪ לחודש</a></p>
       </div>
       <div class="cl-card-wrap" aria-hidden="true">
         <span class="cl-float f1"><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>הצעת המחיר נשלחה</span>
@@ -30,6 +30,46 @@
 </section>
 
 <div class="cl-tick" aria-hidden="true"><div><span>מפגש לייב כל שבועיים</span><span>כלים שמיישמים באותו שבוע</span><span>מישהי שעונה כשנתקעים</span><span>בלי עוד קורס שנשאר במגירה</span><span>מפגש לייב כל שבועיים</span><span>כלים שמיישמים באותו שבוע</span><span>מישהי שעונה כשנתקעים</span><span>בלי עוד קורס שנשאר במגירה</span></div></div>
+
+<section class="cl-sec cl-free" id="free">
+  <div class="wrap cl-free-grid">
+    <div>
+      <p class="cl-eye">מתחילים בחינם</p>
+      <h2>מפגש 1 פתוח לכולם. <mark>בחינם.</mark></h2>
+      <p class="cl-free-lead">ביום רביעי 9.12 בשעה 10:00 ב-Teams בונים יחד את Claude כעוזר אישי לעסק שלכם. 75 דקות, ויוצאים עם כלי אחד שעובד כבר למחרת.</p>
+      <ul class="cl-free-list">
+        <li>בלי כרטיס אשראי ובלי התחייבות</li>
+        <li>מתאים גם בלי רקע טכנולוגי</li>
+        <li>בסוף המפגש תוכלו להחליט אם להצטרף למועדון במחיר המייסדים</li>
+      </ul>
+    </div>
+    <form id="free-reg" class="cl-form" novalidate data-source="TomiZ Club: מפגש פתיחה חינם 9.12">
+      <h3>שמרו לי מקום</h3>
+      <div class="cl-field"><label for="f-name">שם מלא</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err"><p class="cl-err" id="f-name-err"></p></div>
+      <div class="cl-field"><label for="f-phone">טלפון</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required aria-describedby="f-phone-err"><p class="cl-err" id="f-phone-err"></p></div>
+      <div class="cl-field"><label for="f-mail">אימייל</label><input id="f-mail" name="email" type="email" autocomplete="email" dir="ltr" required aria-describedby="f-mail-err"><p class="cl-err" id="f-mail-err"></p></div>
+      <div class="hp" aria-hidden="true"><label for="f-web">אתר<input id="f-web" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="cl-consent" for="f-ok"><input id="f-ok" name="marketing" type="checkbox" required aria-describedby="f-ok-err"> אני מסכים/ה לקבל מ-TomiZ את הקישור למפגש, טיפים פרקטיים ל-AI בעסק ועדכונים (אפשר להסיר בכל רגע)</label>
+      <p class="cl-err" id="f-ok-err"></p>
+      <button class="cl-btn" type="submit">שמרו לי מקום · חינם</button>
+      <p class="cl-fine">פרטים נוספים ב<a href="/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</p>
+      <div class="cl-note-msg" id="free-note" role="alert" tabindex="-1"></div>
+    </form>
+  </div>
+</section>
+
+<section class="cl-sec blush cl-proof">
+  <div class="wrap cl-proof-grid">
+    <div>
+      <p class="cl-eye">הודעות אמיתיות</p>
+      <h2>מה אומרים <mark>מי שעבדו איתי</mark></h2>
+      <p>אלה הודעות שקיבלתי מלקוחות שעבדו איתי בליווי אישי. במועדון אני מלמדת באותה גישה מעשית, צעד אחרי צעד, רק בקבוצה ובמחיר של קהילה.</p>
+    </div>
+    <video class="cl-video" controls playsinline preload="none" poster="/media/club-testimonials.jpg" width="360" height="640" aria-label="ריל: הודעות מלקוחות הליווי של שקד">
+      <source src="/media/club-testimonials.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
 
 <section class="cl-sec has-deco">
   <span class="cl-deco star s1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 3v4M21 5h-4"/></svg></span><span class="cl-deco ring r1" aria-hidden="true"></span>
@@ -75,6 +115,19 @@
   </div>
 </section>
 
+
+<section class="cl-sec cl-peek">
+  <div class="wrap">
+    <p class="cl-eye">הצצה פנימה</p>
+    <h2>ככה נראה <mark>אתר החברים</mark></h2>
+    <div class="cl-peek-row">
+      <figure><img src="/assets/club-peek-home.jpg" width="585" height="1266" alt="צילום מסך: דף הבית באתר החברים עם המפגש הבא וכפתור כניסה ל-Teams" loading="lazy"><figcaption>דף הבית: המפגש הבא וכל מה שחדש</figcaption></figure>
+      <figure><img src="/assets/club-peek-guides.jpg" width="585" height="1266" alt="צילום מסך: עמוד המדריכים באתר החברים" loading="lazy"><figcaption>מדריכים צעד אחרי צעד</figcaption></figure>
+      <figure><img src="/assets/club-peek-prompts.jpg" width="585" height="1266" alt="צילום מסך: עמוד הפרומפטים המוכנים באתר החברים" loading="lazy"><figcaption>פרומפטים מוכנים להעתקה</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="cl-sec">
   <div class="wrap">
     <p class="cl-eye">איך זה עובד</p>
@@ -93,6 +146,7 @@
     <p class="cl-eye">ביומן</p>
     <h2>המפגשים הקרובים</h2>
     <div class="cl-events">{{EVENTS}}</div>
+    <p class="cl-free-tag">מפגש 1 פתוח לכולם, בחינם. <a href="#free">שמרו לי מקום</a></p>
     <p class="cl-note draft-only">טיוטה: התאריכים, השעות והנושאים הם הצעה לאישור שלך.</p>
   </div>
 </section>
@@ -153,4 +207,4 @@
 
 {{FOOT}}
 
-<div class="cl-stick" aria-hidden="true"><a class="cl-btn" href="{{PAY}}" tabindex="-1">מצטרפים ב-69 ₪ לחודש</a></div>
+<div class="cl-stick" aria-hidden="true"><a class="cl-btn" href="#free" tabindex="-1">מפגש חינם ב-9.12 · שמרו מקום</a></div>

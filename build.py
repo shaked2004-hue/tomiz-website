@@ -271,6 +271,12 @@ def ev_gcal(e):
         'action': 'TEMPLATE', 'text': f'{e["title"]} · TomiZ Club', 'dates': f'{s:%Y%m%dT%H%M%SZ}/{t:%Y%m%dT%H%M%SZ}',
         'details': e['desc'] + ' הקישור ל-Teams נמצא באתר החברים.', 'location': 'Microsoft Teams', 'ctz': 'Asia/Jerusalem'})
 
+def free_gcal():
+    e = CLUB['events'][0]; _, s, t = ev_times(e)
+    return 'https://calendar.google.com/calendar/render?' + urllib.parse.urlencode({
+        'action': 'TEMPLATE', 'text': f'{e["title"]} · TomiZ Club (מפגש פתוח)', 'dates': f'{s:%Y%m%dT%H%M%SZ}/{t:%Y%m%dT%H%M%SZ}',
+        'details': e['desc'] + ' הקישור ל-Teams יישלח במייל ובוואטסאפ לפני המפגש.', 'location': 'Microsoft Teams', 'ctz': 'Asia/Jerusalem'}).replace('&', '&amp;')
+
 def ev_card(e, nxt=False, add=True):
     d, *_ = ev_times(e)
     link = f'<a class="cl-ev-add" href="{ev_gcal(e)}" target="_blank" rel="noopener">+ ליומן</a>' if add else ''
@@ -341,6 +347,7 @@ def sales_page(body, title, desc, path, members=None):
         '{{ICS_ALL}}': '/files/tomiz-club-events.ics', '{{BOOK}}': CLUB['book_url'],
         '{{WA_GROUP}}': CLUB['wa_group'] or '#', '{{WA_ASK}}': WA('היי שקד, יש לי שאלה על TomiZ Club'),
         '{{WA_BOOK}}': WA('היי שקד, אני מ-TomiZ Club ורוצה לקבוע פגישה'),
+        '{{FREE_GCAL}}': free_gcal(),
     }
     if '{{NEXT}}' in body:
         e = events[0]; d, *_ = ev_times(e)
@@ -394,9 +401,10 @@ def sales_page(body, title, desc, path, members=None):
 '''
     return strip_draft(html)
 
-CLUB_DESC = 'קהילה לבעלי עסקים: מפגש לייב כל שבועיים, אתר חברים עם כלים מוכנים וקבוצת וואטסאפ לליווי. מחיר מייסדים 69 ₪ לחודש.'
+CLUB_DESC = 'קהילה לבעלי עסקים: מפגש לייב כל שבועיים, אתר חברים עם כלים מוכנים וקבוצת וואטסאפ לליווי. המפגש הראשון, 9.12, פתוח לכולם בחינם.'
 write('/club/', sales_page(read('club/landing.html'), 'TomiZ Club · המקום שבו ה-AI מתחיל לעבוד בשבילכם', CLUB_DESC, '/club/'))
 write('/club/terms/', sales_page(read('club/terms.html'), 'תקנון ומדיניות ביטול · TomiZ Club', 'תנאי ההצטרפות, החיוב והביטול של TomiZ Club.', '/club/terms/'))
+write('/club/free/thanks/', sales_page(read('club/free-thanks.html'), 'נרשמתם למפגש החינמי · TomiZ Club', 'ההרשמה למפגש הפתיחה החינמי של TomiZ Club התקבלה.', '/club/free/thanks/'))
 write('/club/thanks/', sales_page(read('club/thanks.html'), 'ברוכים הבאים · TomiZ Club', 'ההצטרפות ל-TomiZ Club התקבלה.', '/club/thanks/'))
 os.makedirs(os.path.join(ROOT, 'files'), exist_ok=True)
 open(os.path.join(ROOT, 'files/tomiz-club-events.ics'), 'w', encoding='utf-8', newline='').write(club_ics())

@@ -1,13 +1,13 @@
 // TomiZ Club pages: sticky join button on phones, and the members' booking form (posts to the site's Make webhook, like the other forms).
 (function stick() {
-  const bar = document.querySelector('.cl-stick'), hero = document.getElementById('hero-cta'), join = document.getElementById('join');
+  const bar = document.querySelector('.cl-stick'), hero = document.getElementById('hero-cta'), join = document.getElementById('join'), free = document.getElementById('free');
   if (!bar || !hero || !join || !('IntersectionObserver' in window)) return;
   const seen = new Map();
   const io = new IntersectionObserver(es => {
     es.forEach(e => seen.set(e.target, e.isIntersecting));
-    bar.classList.toggle('on', !seen.get(hero) && hero.getBoundingClientRect().bottom < 0 && !seen.get(join));
+    bar.classList.toggle('on', !seen.get(hero) && hero.getBoundingClientRect().bottom < 0 && !seen.get(join) && !(free && seen.get(free)));
   });
-  io.observe(hero); io.observe(join);
+  io.observe(hero); io.observe(join); if (free) io.observe(free);
 })();
 
 (function book() {
@@ -125,4 +125,80 @@
       try { localStorage.setItem('tomiz_club_purchase', String(Date.now())); } catch (e) {}
     }
   }
+})();
+
+// Free first session (9.12): sign-up posts to the site's Make webhook (marked by source), then /club/free/thanks/.
+// The Meta Lead event fires once, on the thanks page, only after a successful send (flag in sessionStorage).
+(function freeSession() {
+  const FLAG = 'tomiz-club-free-lead', THANKS = '/club/free/thanks/';
+  const lead = () => window.fbq && fbq('track', 'Lead', { content_name: 'club-free-2026-12-09' });
+  if (document.querySelector('[data-page="free-thanks"]')) {
+    let had = false; try { had = !!sessionStorage.getItem(FLAG); sessionStorage.removeItem(FLAG); } catch (e) {}
+    if (had) lead();
+    return;
+  }
+  const form = document.getElementById('free-reg');
+  if (!form) return;
+  const HOOK = window.TOMIZ_WEBHOOK || '';
+  const note = document.getElementById('free-note'), btn = form.querySelector('button[type=submit]'), label = btn.textContent;
+  const T = {
+    name: 'נא למלא שם מלא.',
+    phone: 'נא למלא מספר טלפון תקין, למשל ⁦050-1234567⁩.',
+    email: 'נא למלא כתובת אימייל תקינה, למשל ⁦name@gmail.com⁩.',
+    consent: 'כדי לקבל את הקישור למפגש צריך לאשר קבלת עדכונים.',
+    off: 'ההרשמה עוד לא מחוברת. אפשר לכתוב לי בוואטסאפ או במייל ⁦office@tomizs.com⁩',
+    fail: 'אופס, ההרשמה לא נשלחה. בדקו את החיבור לאינטרנט ונסו שוב, או כתבו לי בוואטסאפ.'
+  };
+  const checks = {
+    name: v => v.trim().length >= 2,
+    phone: v => /^(?:\+?972|0)(?:5\d|7\d|[23489])\d{7}$/.test(v.replace(/[\s\-().]/g, '')),
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+  };
+  const check = n => {
+    const el = form.elements[n], ok = checks[n](el.value);
+    el.setAttribute('aria-invalid', !ok);
+    document.getElementById(el.getAttribute('aria-describedby')).textContent = ok ? '' : T[n];
+    return ok;
+  };
+  const checkConsent = () => {
+    const ok = form.marketing.checked;
+    form.marketing.setAttribute('aria-invalid', !ok);
+    document.getElementById('f-ok-err').textContent = ok ? '' : T.consent;
+    return ok;
+  };
+  let tried = false, sending = false;
+  Object.keys(checks).forEach(n => form.elements[n].addEventListener('blur', () => { if (tried || form.elements[n].value) check(n); }));
+  form.marketing.addEventListener('change', () => { if (tried) checkConsent(); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sending) return;
+    tried = true; note.textContent = '';
+    const bad = Object.keys(checks).filter(n => !check(n));
+    const okC = checkConsent();
+    if (bad.length) { form.elements[bad[0]].focus(); return; }
+    if (!okC) { form.marketing.focus(); return; }
+    if (form.website.value) { location.href = THANKS; return; }
+    if (!HOOK) { note.textContent = T.off; note.focus(); return; }
+    sending = true; btn.disabled = true; btn.textContent = 'שומרים לכם מקום...';
+    const utm = {};
+    new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_') || k === 'src') utm[k] = v; });
+    const body = new URLSearchParams({
+      name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(),
+      marketingConsent: form.marketing.checked, source: form.dataset.source, session: '2026-12-09T10:00+02:00',
+      page: location.pathname, sentAt: new Date().toISOString(), ...utm
+    });
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      await fetch(HOOK, { method: 'POST', mode: 'no-cors', body, signal: ctrl.signal });
+    } catch (err) {
+      clearTimeout(timer); sending = false; btn.disabled = false; btn.textContent = label;
+      note.textContent = T.fail; note.focus(); return;
+    }
+    clearTimeout(timer);
+    let stored = false; try { sessionStorage.setItem(FLAG, '1'); stored = true; } catch (e) {}
+    if (!stored) lead();
+    location.href = THANKS;
+  });
+  document.querySelectorAll('a[href="#free"]').forEach(a => a.addEventListener('click', () =>
+    setTimeout(() => form.elements.name.focus({ preventScroll: true }), 450)));
 })();
