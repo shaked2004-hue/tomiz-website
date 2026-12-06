@@ -140,6 +140,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
         <li class="me"><span>מבינים את הקונספט: איך עורכים עם Claude</span><i>שיטה</i></li>
         <li class="ai"><span>פרומפט נכון + רפרנסים, כמו בריף לעורך</span><i>תרגול</i></li>
         <li class="ai"><span>בונים 2–3 סקילים משלכם</span><i>תרגול</i></li>
+        <li class="ai"><span>עובדים בלייב על סרטונים ששלחתם</span><i>שלכם</i></li>
         <li class="me"><span>תבנית בריף מוכנה לעריכה</span><i>נשארת אצלכם</i></li>
         <li class="me"><span>שאלות ותשובות + הקלטה</span><i>עד 31.1</i></li>
       </ol>
@@ -153,6 +154,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
       <li><b>להבין את הקונספט</b>איך עורכים בקלות עם Claude, ולמה התוצאה תלויה בעיקר באיך שמבקשים.</li>
       <li><b>שיטה מסודרת: פרומפט ורפרנסים</b>מבקשים מ-Claude כמו שפונים לעורך: מה רוצים, איך זה צריך להיראות, ודוגמאות שמכוונות אותו.</li>
       <li><b>לבנות סקילים משלכם</b>הוראות קבועות שמלמדות את Claude איך אתם עורכים, כדי שלא תסבירו מחדש בכל פעם. כל אחד יוצא עם 2–3 סקילים חדשים שבנה תוך כדי.</li>
+      <li><b>עובדים על מה שלכם</b>שולחים לי מראש סרטון או משימת עריכה, ועל חלק מהם נעבוד יחד בלייב, מול כולם.</li>
       <li><b>תבנית בריף מוכנה לעריכה</b>תבנית מסודרת לבקשת עריכה מ-Claude, שנשארת אצלכם ומשמשת אתכם גם אחרי הקורס.</li>
       <li><b>שאלות ותשובות בלייב</b>עובדים יחד בזמן אמת ושואלים על מה שאצלכם. לא תוכלו להגיע? ההקלטה המלאה זמינה עד 31.1.</li>
     </ul>
@@ -196,6 +198,10 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
         <label for="r-mail">אימייל <span class="ws-opt">(לשם נשלח הקישור לקורס)</span></label>
         <input id="r-mail" name="email" type="email" autocomplete="email" dir="ltr" required aria-describedby="r-mail-err">
         <p class="wb-err" id="r-mail-err"></p>
+      </div>
+      <div class="wb-field">
+        <label for="r-want">על איזה סרטון או משימת עריכה הייתם רוצים שנעבוד? <span class="ws-opt">(לא חובה, אפשר גם לשלוח במייל אחר כך)</span></label>
+        <input id="r-want" name="interest" autocomplete="off" placeholder="למשל: ריל מדבר למצלמה, סרטון המלצות, כתוביות">
       </div>
       <div class="hp" aria-hidden="true"><label for="r-web">אתר<input id="r-web" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="consent" for="r-ok"><input id="r-ok" name="marketing" type="checkbox"> אשמח לקבל מ-TomiZ טיפים פרקטיים ל-AI ועדכונים על קורסים וסדנאות (לא חובה, אפשר להסיר בכל רגע)</label>
@@ -271,7 +277,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
     new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_')) utm[k] = v; });
     const body = new URLSearchParams({
       name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(),
-      marketingConsent: form.marketing.checked,
+      message: form.interest.value.trim(), marketingConsent: form.marketing.checked,
       source: form.dataset.source, status: 'checkout', course: '2026-12-14T10:00+02:00', price: '89',
       page: location.pathname, sentAt: new Date().toISOString(), ...utm
     });
