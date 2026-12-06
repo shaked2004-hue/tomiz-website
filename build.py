@@ -275,7 +275,7 @@ def free_gcal():
     e = CLUB['events'][0]; _, s, t = ev_times(e)
     return 'https://calendar.google.com/calendar/render?' + urllib.parse.urlencode({
         'action': 'TEMPLATE', 'text': f'{e["title"]} · TomiZ Club (מפגש פתוח)', 'dates': f'{s:%Y%m%dT%H%M%SZ}/{t:%Y%m%dT%H%M%SZ}',
-        'details': e['desc'] + ' הקישור ל-Teams יישלח במייל ובוואטסאפ לפני המפגש.', 'location': 'Microsoft Teams', 'ctz': 'Asia/Jerusalem'}).replace('&', '&amp;')
+        'details': e['desc'] + ' כניסה למפגש: https://v.webi-web.com/invite/RG7HQQ', 'location': 'https://v.webi-web.com/invite/RG7HQQ', 'ctz': 'Asia/Jerusalem'}).replace('&', '&amp;')
 
 def ev_card(e, nxt=False, add=True):
     d, *_ = ev_times(e)
