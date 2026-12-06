@@ -206,9 +206,10 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
         <input id="r-want" name="interest" autocomplete="off" placeholder="למשל: ריל מדבר למצלמה, סרטון המלצות, כתוביות">
       </div>
       <div class="hp" aria-hidden="true"><label for="r-web">אתר<input id="r-web" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <label class="consent" for="r-ok"><input id="r-ok" name="marketing" type="checkbox"> אשמח לקבל מ-TomiZ טיפים פרקטיים ל-AI ועדכונים על קורסים וסדנאות (לא חובה, אפשר להסיר בכל רגע)</label>
+      <label class="consent" for="r-ok"><input id="r-ok" name="marketing" type="checkbox" required aria-describedby="r-ok-err"> אני מסכים/ה לקבל מ-TomiZ טיפים פרקטיים ל-AI ועדכונים על קורסים וסדנאות (אפשר להסיר בכל רגע)</label>
+      <p class="wb-err" id="r-ok-err"></p>
       <button class="wb-btn" type="submit">המשך לתשלום</button>
-      <p class="wb-legal">נשתמש בפרטים כדי לשלוח לכם את הקישור לקורס, תזכורת וההקלטה. פרטים נוספים ב<a href="/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</p>
+      <p class="wb-legal">ההרשמה לקורס כוללת קבלת טיפים ועדכונים מ-TomiZ במייל. נשתמש בפרטים גם כדי לשלוח לכם את הקישור לקורס, תזכורת וההקלטה. פרטים נוספים ב<a href="/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</p>
       <div class="wb-note" id="reg-note" role="alert" tabindex="-1"></div>
     </form>
   </div>
@@ -233,6 +234,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
     email: 'נא למלא כתובת אימייל תקינה, למשל ⁦name@gmail.com⁩.',
     off: 'ההרשמה עדיין לא מחוברת. אפשר להירשם בינתיים במייל: ⁦office@tomizs.com⁩',
     fail: 'אופס, ההרשמה לא נשלחה. בדקו את החיבור לאינטרנט ונסו שוב. אם זה ממשיך, כתבו לי: ⁦office@tomizs.com⁩',
+    consent: 'כדי להירשם צריך לאשר קבלת טיפים ועדכונים.',
     sending: 'מעבירים אתכם לתשלום...'
   };
   const form = document.getElementById('reg');
@@ -252,6 +254,13 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
     document.getElementById(el.getAttribute('aria-describedby')).textContent = ok ? '' : T[name];
     return ok;
   };
+  const checkConsent = () => {
+    const ok = form.marketing.checked;
+    form.marketing.setAttribute('aria-invalid', !ok);
+    document.getElementById('r-ok-err').textContent = ok ? '' : T.consent;
+    return ok;
+  };
+  form.marketing.addEventListener('change', () => { if (tried) checkConsent(); });
   Object.keys(checks).forEach(name => {
     const el = form.elements[name];
     el.addEventListener('blur', () => { if (tried || el.value) check(name); });
@@ -271,7 +280,9 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
     if (sending) return;
     tried = true; note.textContent = '';
     const bad = Object.keys(checks).filter(name => !check(name));
-    if (bad.length) { form.elements[bad[0]].focus(); return; }
+    if (bad.length) { form.elements[bad[0]].focus(); }
+    if (!checkConsent()) { if (!bad.length) form.marketing.focus(); return; }
+    if (bad.length) return;
     if (form.website.value) { finish(); return; }
     if (!HOOK) { note.textContent = T.off; note.focus(); return; }
     sending = true; btn.disabled = true; btn.textContent = T.sending; form.setAttribute('aria-busy', 'true');
