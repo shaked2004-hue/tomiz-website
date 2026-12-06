@@ -139,7 +139,7 @@
   }
   const form = document.getElementById('free-reg');
   if (!form) return;
-  const HOOK = window.TOMIZ_WEBHOOK || '';
+  const HOOK = (window.TOMIZ_CLUB && window.TOMIZ_CLUB.free_hook) || window.TOMIZ_WEBHOOK || '';
   const note = document.getElementById('free-note'), btn = form.querySelector('button[type=submit]'), label = btn.textContent;
   const T = {
     name: 'נא למלא שם מלא.',
