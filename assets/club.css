@@ -336,3 +336,6 @@ a.clm-card:hover{border-color:var(--p)}
   .cl-peek-row figure{flex-basis:260px}
   .cl-peek-row img{aspect-ratio:585/1000}
 }
+.cl-inside{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-weight:500}
+.cl-inside li::before{content:"✓";color:var(--p);font-weight:800;margin-inline-end:8px}
+@media (max-width:859px){.cl-hide-m{display:none!important}.cl-hero-grid{padding-block:6px 40px}}
