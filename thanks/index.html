@@ -117,7 +117,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
 <script>
 // One success page for every Hyp payment: send each buyer to the thank-you page of what they just bought.
 (function () {
-  const PAGES = { 'ws-2512': '/ai-agents/thanks/' };
+  const PAGES = { 'ws-2512': '/ai-agents/thanks/', 'ce-1412': '/claude-edit/thanks/' };
   try {
     const d = JSON.parse(localStorage.getItem('tomiz_purchase') || 'null');
     if (d && !d.sent && PAGES[d.product] && Date.now() - (d.at || 0) < 6 * 3600 * 1000) location.replace(PAGES[d.product] + location.search);
