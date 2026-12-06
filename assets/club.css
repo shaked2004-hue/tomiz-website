@@ -339,3 +339,15 @@ a.clm-card:hover{border-color:var(--p)}
 .cl-inside{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-weight:500}
 .cl-inside li::before{content:"✓";color:var(--p);font-weight:800;margin-inline-end:8px}
 @media (max-width:859px){.cl-hide-m{display:none!important}.cl-hero-grid{padding-block:6px 40px}}
+/* free session + testimonials side by side (6.12 v3) */
+.cl-free-grid{grid-template-columns:1fr 128px;grid-template-areas:"text vid" "form form";gap:18px 16px;align-items:start}
+.cl-free-text{grid-area:text}.cl-free-vid{grid-area:vid;margin:0}.cl-free .cl-form{grid-area:form}
+.cl-free-vid .cl-video{width:100%;border-radius:16px}
+.cl-free-vid figcaption{font-size:12px;line-height:1.35;color:var(--mut);text-align:center;margin-top:6px;font-weight:500}
+.cl-free h2{font-size:clamp(28px,7.5vw,44px)}
+.cl-free-lead{font-size:16px}
+@media (min-width:860px){
+  .cl-free-grid{grid-template-columns:1fr 300px;grid-template-areas:"text vid" "form vid";gap:22px 48px}
+  .cl-free-vid figcaption{font-size:14px}
+  .cl-free-lead{font-size:18px}
+}
