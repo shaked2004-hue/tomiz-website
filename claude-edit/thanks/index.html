@@ -142,18 +142,33 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
 </main>
 <script>window.TOMIZ_COURSE_WEBHOOK="https://hook.eu1.make.com/65c21bju3qsxtx89vv5l5j8a1w53ysck"</script>
 <script>
-// After payment: tell Make once (status "paid"), so it sends the confirmation email with the link.
+// After payment: tell Make once (status "paid"), so it sends the confirmation email with the link and notifies office@.
+// Works also when this device has no saved details (e.g. paid from a reminder email): then it sends what Hyp returns.
 (function () {
+  const q = new URLSearchParams(location.search);
+  const hypId = q.get('Id') || '';
   let d = null;
   try { d = JSON.parse(localStorage.getItem('tomiz_purchase') || 'null'); } catch (e) {}
-  if (!d || d.product !== 'ce-1412' || !d.email || d.sent) return;
+  if (d && (d.product !== 'ce-1412' || d.sent)) d = null;
+  if (!d) {
+    if (!hypId) return;
+    try { if (localStorage.getItem('tomiz_paid_' + hypId)) return; } catch (e) {}
+    let email = '';
+    q.forEach(v => { if (!email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) email = v.trim(); });
+    const name = [q.get('ClientName'), q.get('ClientLName')].filter(Boolean).join(' ') || q.get('Fild1') || '';
+    d = { name: name, email: email, phone: q.get('cell') || q.get('phone') || '', noLocal: true };
+  }
   const body = new URLSearchParams({
-    name: d.name || '', email: d.email, phone: d.phone || '',
+    name: d.name || '', email: d.email || '', phone: d.phone || '',
     source: 'קורס עריכה עם Claude 14.12 · שולם', status: 'paid', course: '2026-12-14T10:00+02:00', price: '89',
+    message: (d.noLocal ? 'שולם בלי פרטים שמורים במכשיר' + (d.email ? '' : ' – אין אימייל, לשלוח קישור ידנית') : '') + (hypId ? ' | Hyp Id ' + hypId : ''),
     page: location.pathname, sentAt: new Date().toISOString()
   });
   fetch(window.TOMIZ_COURSE_WEBHOOK, { method: 'POST', mode: 'no-cors', body }).then(() => {
-    try { d.sent = true; localStorage.setItem('tomiz_purchase', JSON.stringify(d)); } catch (e) {}
+    try {
+      if (hypId) localStorage.setItem('tomiz_paid_' + hypId, '1');
+      if (!d.noLocal) { d.sent = true; localStorage.setItem('tomiz_purchase', JSON.stringify(d)); }
+    } catch (e) {}
   }).catch(() => {});
   if (window.fbq) fbq('track', 'Purchase', { content_name: 'claude-edit-course-2026-12-14', value: 89, currency: 'ILS' });
 })();

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>מעבר לתשלום · עריכה עם Claude · TomiZ</title>
+<style>body{font-family:Arial,sans-serif;background:#F9F7F2;color:#1E3E38;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#E94E77;font-weight:bold}</style>
+</head>
+<body>
+<p>מעבירים אתכם לדף התשלום המאובטח של Hyp…<br><a id="go" href="https://pay.hyp.co.il/cgi-bin/yaadpay/yaadpay3ds.pl?Amount=89&Coin=1&FixTash=False&Info=%F7%E5%F8%F1%20%F2%F8%E9%EB%E4%20%F2%ED%20%F7%EC%E5%E3&Masof=4502559232&MoreData=True&PageLang=HEB&Postpone=False&SendHesh=True&ShowEngTashText=True&Tash=1&UTF8out=True&action=pay&freq=1&sendemail=True&signature=8c2539fe01ab94ef91b3ac663f95c6cf5c09d49a587e6a2d74955802cab8e7e2">לא עבר? לחצו כאן</a></p>
+<script>
+// Link used in reminder emails: remember who is paying on THIS device, then go to Hyp, so the thank-you page can confirm the purchase.
+(function () {
+  const q = new URLSearchParams(location.search);
+  if (q.get('e')) {
+    try { localStorage.setItem('tomiz_purchase', JSON.stringify({ product: 'ce-1412', name: q.get('n') || '', email: q.get('e'), phone: q.get('p') || '', at: Date.now() })); } catch (e) {}
+  }
+  location.replace(document.getElementById('go').href);
+})();
+</script>
+</body>
+</html>
