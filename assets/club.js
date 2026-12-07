@@ -25,8 +25,8 @@
   };
   const checks = {
     name: v => v.trim().length >= 2,
-    phone: v => /^(?:\+?972|0)(?:5\d|7\d|[23489])\d{7}$/.test(v.replace(/[\s\-().]/g, '')),
-    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+    phone: v => { const d = v.replace(/[٠-٩۰-۹]/g, c => c.charCodeAt(0) & 15).replace(/[^\d+]/g, ''); return /^(?:\+?972|0)(?:5\d|7\d|[23489])\d{7}$/.test(d) || /^(?:\+|00)[1-9]\d{7,14}$/.test(d); },
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim())
   };
   const check = n => {
     const el = form.elements[n], ok = checks[n](el.value);
@@ -45,7 +45,7 @@
     if (!HOOK) { say(T.off, 'bad'); return; }
     sending = true; btn.disabled = true; btn.textContent = 'שולח...';
     const body = new URLSearchParams({
-      name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(),
+      name: form.name.value.trim(), phone: form.phone.value.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim(), email: form.email.value.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim(),
       kind: form.kind.value, message: form.message.value.trim(), source: form.dataset.source,
       page: location.pathname, sentAt: new Date().toISOString()
     });
@@ -151,8 +151,8 @@
   };
   const checks = {
     name: v => v.trim().length >= 2,
-    phone: v => /^(?:\+?972|0)(?:5\d|7\d|[23489])\d{7}$/.test(v.replace(/[\s\-().]/g, '')),
-    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+    phone: v => { const d = v.replace(/[٠-٩۰-۹]/g, c => c.charCodeAt(0) & 15).replace(/[^\d+]/g, ''); return /^(?:\+?972|0)(?:5\d|7\d|[23489])\d{7}$/.test(d) || /^(?:\+|00)[1-9]\d{7,14}$/.test(d); },
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim())
   };
   const check = n => {
     const el = form.elements[n], ok = checks[n](el.value);
@@ -183,7 +183,7 @@
     const utm = {};
     new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_') || k === 'src') utm[k] = v; });
     const body = new URLSearchParams({
-      name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(),
+      name: form.name.value.trim(), phone: form.phone.value.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim(), email: form.email.value.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim(),
       marketingConsent: form.marketing.checked, source: form.dataset.source, session: '2026-12-09T10:00+02:00',
       page: location.pathname, sentAt: new Date().toISOString(), ...utm
     });
@@ -191,8 +191,13 @@
     try {
       await fetch(HOOK, { method: 'POST', mode: 'no-cors', body, signal: ctrl.signal });
     } catch (err) {
-      clearTimeout(timer); sending = false; btn.disabled = false; btn.textContent = label;
-      note.textContent = T.fail; note.focus(); return;
+      clearTimeout(timer);
+      // Some in-app browsers (Instagram/Facebook) drop fetch: try a beacon before giving up.
+      let beacon = false; try { beacon = !!(navigator.sendBeacon && navigator.sendBeacon(HOOK, body)); } catch (e) {}
+      if (!beacon) {
+        sending = false; btn.disabled = false; btn.textContent = label;
+        note.textContent = T.fail; note.focus(); return;
+      }
     }
     clearTimeout(timer);
     let stored = false; try { sessionStorage.setItem(FLAG, '1'); stored = true; } catch (e) {}

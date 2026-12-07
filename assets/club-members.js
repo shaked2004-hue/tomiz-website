@@ -36,8 +36,8 @@ const store = {
 };
 // the endpoint HTML-escapes free-text fields (so a quote can't break its JSON); textContent needs them decoded
 const dec = v => typeof v === 'string' && v.includes('&') ? new DOMParser().parseFromString(v, 'text/html').documentElement.textContent : v;
-const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
-const isPhone = v => /^(?:\+?972|0)(?:5\d|7\d|[23489])\d{7}$/.test(v.replace(/[\s\-().]/g, ''));
+const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim());
+const isPhone = v => { const d = v.replace(/[٠-٩۰-۹]/g, c => c.charCodeAt(0) & 15).replace(/[^\d+]/g, ''); return /^(?:\+?972|0)(?:5\d|7\d|[23489])\d{7}$/.test(d) || /^(?:\+|00)[1-9]\d{7,14}$/.test(d); };
 
 // ---- demo data: shown only while no endpoint is configured ----
 const SAMPLE = {

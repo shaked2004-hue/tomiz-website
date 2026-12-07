@@ -244,8 +244,8 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
   const label = btn.textContent;
   const checks = {
     name: v => v.trim().length >= 2,
-    phone: v => /^(?:\+?972|0)(?:5\d|7\d|[23489])\d{7}$/.test(v.replace(/[\s\-().]/g, '')),
-    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+    phone: v => { const d = v.replace(/[٠-٩۰-۹]/g, c => c.charCodeAt(0) & 15).replace(/[^\d+]/g, ''); return /^(?:\+?972|0)(?:5\d|7\d|[23489])\d{7}$/.test(d) || /^(?:\+|00)[1-9]\d{7,14}$/.test(d); },
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim())
   };
   let tried = false, sending = false;
   const check = name => {
@@ -270,7 +270,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
     if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: 'claude-edit-course-2026-12-14', value: 89, currency: 'ILS' });
     const PAY = window.TOMIZ_PAY_URL || '';
     if (PAY) {
-      try { localStorage.setItem('tomiz_purchase', JSON.stringify({ product: 'ce-1412', name: form.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(), at: Date.now() })); } catch (e) {}
+      try { localStorage.setItem('tomiz_purchase', JSON.stringify({ product: 'ce-1412', name: form.name.value.trim(), email: form.email.value.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim(), phone: form.phone.value.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim(), at: Date.now() })); } catch (e) {}
       location.href = PAY; return;
     }
     note.textContent = T.off; note.focus();
@@ -289,7 +289,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
     const utm = {};
     new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_')) utm[k] = v; });
     const body = new URLSearchParams({
-      name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(),
+      name: form.name.value.trim(), phone: form.phone.value.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim(), email: form.email.value.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim(),
       message: form.interest.value.trim(), marketingConsent: form.marketing.checked,
       source: form.dataset.source, status: 'checkout', course: '2026-12-14T10:00+02:00', price: '89',
       page: location.pathname, sentAt: new Date().toISOString(), ...utm
@@ -299,9 +299,13 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
       await fetch(HOOK, { method: 'POST', mode: 'no-cors', body, signal: ctrl.signal });
     } catch (err) {
       clearTimeout(timer);
-      sending = false; btn.disabled = false; btn.textContent = label; form.removeAttribute('aria-busy');
-      note.textContent = T.fail; note.focus();
-      return;
+      // Some in-app browsers (Instagram/Facebook) drop fetch: try a beacon before giving up.
+      let beacon = false; try { beacon = !!(navigator.sendBeacon && navigator.sendBeacon(HOOK, body)); } catch (e) {}
+      if (!beacon) {
+        sending = false; btn.disabled = false; btn.textContent = label; form.removeAttribute('aria-busy');
+        note.textContent = T.fail; note.focus();
+        return;
+      }
     }
     clearTimeout(timer);
     finish();
