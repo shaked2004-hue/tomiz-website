@@ -120,8 +120,12 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
   const PAGES = { 'ws-2512': '/ai-agents/thanks/', 'ce-1412': '/claude-edit/thanks/' };
   try {
     const d = JSON.parse(localStorage.getItem('tomiz_purchase') || 'null');
-    if (d && !d.sent && PAGES[d.product] && Date.now() - (d.at || 0) < 6 * 3600 * 1000) location.replace(PAGES[d.product] + location.search);
+    if (d && !d.sent && PAGES[d.product] && Date.now() - (d.at || 0) < 7 * 24 * 3600 * 1000) { location.replace(PAGES[d.product] + location.search); return; }
   } catch (e) {}
+  // No saved details on this device (paid from another phone, or from a reminder email): recognise the product by the amount Hyp sends back.
+  const q = new URLSearchParams(location.search), AMOUNTS = { '89': 'ce-1412' };
+  const prod = AMOUNTS[String(parseFloat(q.get('Amount') || ''))];
+  if (prod && (q.get('CCode') === null || q.get('CCode') === '0')) location.replace(PAGES[prod] + location.search);
 })();
 </script>
 <main id="main" tabindex="-1">
