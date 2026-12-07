@@ -27,8 +27,8 @@ const lead = () => window.fbq && fbq('track', 'Lead', { content_name: 'webinar-2
   const label = btn.textContent;
   const checks = {
     name: v => v.trim().length >= 2,
-    phone: v => /^(?:\+?972|0)(?:5\d|7\d|[23489])\d{7}$/.test(v.replace(/[\s\-().]/g, '')),
-    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+    phone: v => { const d = v.replace(/[٠-٩۰-۹]/g, c => c.charCodeAt(0) & 15).replace(/[^\d+]/g, ''); return /^(?:\+?972|0)(?:5\d|7\d|[23489])\d{7}$/.test(d) || /^(?:\+|00)[1-9]\d{7,14}$/.test(d); },
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim())
   };
   let tried = false, sending = false;
 
@@ -67,7 +67,7 @@ const lead = () => window.fbq && fbq('track', 'Lead', { content_name: 'webinar-2
     const utm = {};
     new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_')) utm[k] = v; });
     const body = new URLSearchParams({
-      name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(),
+      name: form.name.value.trim(), phone: form.phone.value.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim(), email: form.email.value.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim(),
       marketingConsent: form.marketing.checked, source: form.dataset.source, webinar: '2026-12-01T10:00+02:00',
       page: location.pathname, sentAt: new Date().toISOString(), ...utm
     });
