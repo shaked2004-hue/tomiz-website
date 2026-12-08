@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2D5A52">
+<title>טבלת המובילים | TomiZ ב-ICX</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap">
+<script>
+// ===== הגדרות =====
+// כתובת ה-webhook של תרחיש leaderboard ב-Make. אם הקבוע ריק, המסך עובד במצב דמו וקורא את התוצאות מ-localStorage.
+const WEBHOOK_URL = 'https://hook.eu1.make.com/uv8ctnd3u8r6vffuw1vc8jegbfscprfo';
+// כל כמה שניות לרענן את הטבלה. כל רענון עולה 3 פעולות (operations) ב-Make.
+const REFRESH_SECONDS = 10;
+</script>
+<style>
+:root {
+  --green: #2D5A52;
+  --cream: #F9F7F2;
+  --pink: #E94E77;
+  --white: #FFFFFF;
+  --cream-10: rgba(249, 247, 242, .10);
+  --cream-16: rgba(249, 247, 242, .16);
+  --cream-70: rgba(249, 247, 242, .72);
+  --u: min(1vw, 1.7778vh); /* יחידה שמתאימה את עצמה למסך 16:9 */
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden;
+  font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  background: var(--green); color: var(--cream);
+}
+.deco { position: fixed; border-radius: 50%; pointer-events: none; }
+.deco.a { width: calc(34 * var(--u)); height: calc(34 * var(--u)); background: var(--cream-10); top: calc(-14 * var(--u)); right: calc(-10 * var(--u)); }
+.deco.b { width: calc(16 * var(--u)); height: calc(16 * var(--u)); background: var(--cream-10); bottom: calc(-6 * var(--u)); right: 46%; }
+
+.wrap { position: relative; height: 100vh; display: grid; grid-template-columns: 1fr calc(31 * var(--u)); gap: calc(3 * var(--u)); padding: calc(3 * var(--u)) calc(3.5 * var(--u)); }
+.board { display: flex; flex-direction: column; min-width: 0; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: calc(2 * var(--u)); padding-bottom: calc(1.8 * var(--u)); }
+.head h1 { margin: 0; font-size: calc(4.8 * var(--u)); font-weight: 900; line-height: 1; letter-spacing: -.01em; }
+.head h1 span { color: var(--pink); }
+.head .sub { font-size: calc(1.7 * var(--u)); font-weight: 500; color: var(--cream-70); margin-top: calc(.7 * var(--u)); }
+.live { display: flex; align-items: center; gap: calc(.8 * var(--u)); font-size: calc(1.5 * var(--u)); font-weight: 500; color: var(--cream-70); white-space: nowrap; }
+.live i { width: calc(1.1 * var(--u)); height: calc(1.1 * var(--u)); border-radius: 50%; background: var(--cream); animation: pulse 2s ease-in-out infinite; }
+.live.off i { background: var(--pink); animation: none; }
+@keyframes pulse { 50% { opacity: .35; } }
+
+.list { position: relative; flex: 1; min-height: 0; margin: 0; padding: 0; list-style: none; }
+.row {
+  position: absolute; inset-inline: 0; top: calc(var(--i) * 10%); height: calc(10% - .7 * var(--u));
+  display: flex; align-items: center; gap: calc(1.6 * var(--u));
+  padding: 0 calc(2 * var(--u)) 0 calc(2.4 * var(--u));
+  background: var(--cream-10); border-radius: calc(1.3 * var(--u));
+  transition: top .9s cubic-bezier(.2, .8, .2, 1), background .6s, opacity .6s;
+}
+.row.enter { opacity: 0; }
+.row.top3 { background: var(--cream); color: var(--green); }
+.pos { flex: none; width: calc(3 * var(--u)); height: calc(3 * var(--u)); border-radius: 50%; display: grid; place-items: center; font-size: calc(1.7 * var(--u)); font-weight: 900; background: var(--cream-16); font-variant-numeric: tabular-nums; }
+.top3 .pos { background: var(--pink); color: var(--white); }
+.who { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: calc(1.4 * var(--u)); white-space: nowrap; overflow: hidden; }
+.who b { font-size: calc(2.3 * var(--u)); font-weight: 800; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; }
+.who span { font-size: calc(1.6 * var(--u)); font-weight: 400; opacity: .75; overflow: hidden; text-overflow: ellipsis; flex: 0 1000 auto; min-width: 0; }
+.pts { flex: none; font-size: calc(2.5 * var(--u)); font-weight: 900; font-variant-numeric: tabular-nums; direction: ltr; }
+.up { flex: none; width: 0; height: 0; border-inline: calc(.9 * var(--u)) solid transparent; border-bottom: calc(1.4 * var(--u)) solid var(--pink); opacity: 0; transition: opacity .4s; }
+.row.rise .up { opacity: 1; }
+.row.rise { animation: rise 1.6s ease; }
+@keyframes rise { 30% { box-shadow: 0 0 0 calc(.45 * var(--u)) var(--pink); } }
+.empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: calc(3.4 * var(--u)); font-weight: 800; line-height: 1.4; }
+.empty small { display: block; font-size: calc(2.2 * var(--u)); font-weight: 400; color: var(--cream-70); }
+
+.side { background: var(--cream); color: var(--green); border-radius: calc(3 * var(--u)); padding: calc(2.4 * var(--u)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: calc(1.4 * var(--u)); min-height: 0; }
+.side img { height: calc(4 * var(--u)); width: auto; }
+.side h2 { margin: 0; font-size: calc(3 * var(--u)); font-weight: 900; line-height: 1.12; }
+.side h2 span { color: var(--pink); }
+.side h2 .nw { color: inherit; }
+.qrwrap { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; container-type: size; }
+.qr { background: var(--white); border-radius: calc(2 * var(--u)); padding: calc(1 * var(--u)); width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+.qr svg { display: block; width: 100%; height: 100%; }
+.side .scan { font-size: calc(2.4 * var(--u)); font-weight: 800; line-height: 1.25; }
+.side .scan small { display: block; font-size: calc(1.7 * var(--u)); font-weight: 500; margin-top: calc(.4 * var(--u)); }
+.side .prize { width: 100%; background: var(--green); color: var(--cream); border-radius: calc(1.8 * var(--u)); padding: calc(1.2 * var(--u)); font-size: calc(1.7 * var(--u)); font-weight: 500; line-height: 1.4; }
+.side .prize b { font-weight: 800; }
+
+/* מסך לאורך (טאבלט עומד): הטבלה למעלה, ההזמנה למטה */
+@media (orientation: portrait) {
+  :root { --u: 1.6vw; }
+  .wrap { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .side { flex-direction: row; text-align: right; padding: calc(2 * var(--u)); gap: calc(2.4 * var(--u)); height: calc(24 * var(--u)); }
+  .side img, .side .prize { display: none; }
+  .qrwrap { order: 3; flex: none; width: calc(20 * var(--u)); height: 100%; }
+  .side h2 { flex: 1; }
+  .side .scan { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .row, .live i { transition: none; animation: none; } }
+.nw { white-space: nowrap; color: inherit; }
+</style>
+</head>
+<body>
+<div class="deco a"></div><div class="deco b"></div>
+<div class="wrap">
+  <main class="board">
+    <div class="head">
+      <div>
+        <h1>טבלת <span>המובילים</span></h1>
+        <div class="sub">3 סבבים · 9 שאלות · דקה וחצי</div>
+      </div>
+      <div class="live" id="live"><i></i><span id="live-text">מתעדכן בזמן אמת</span></div>
+    </div>
+    <ol class="list" id="list" aria-live="polite"></ol>
+  </main>
+  <aside class="side">
+    <img src="/assets/logo_dark.png" alt="TomiZ">
+    <h2>כמה אתם <span>מוכנים</span> <span class="nw">ל-AI?</span></h2>
+    <div class="qrwrap"><div class="qr"><svg role="img" aria-label="ברקוד למשחק: tomizs.com/play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path class="qrline" stroke="#2d5a52" d="M2 2.5h7m3 0h2m1 0h6m3 0h7m-29 1h1m5 0h1m2 0h2m2 0h1m1 0h4m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h3m4 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h2m1 0h2m1 0h1m1 0h1m-18 1h2m2 0h4m6 0h1m3 0h3m1 0h1m-21 1h1m4 0h1m1 0h1m1 0h1m1 0h8m1 0h1m3 0h1m-27 1h2m2 0h1m1 0h1m1 0h2m2 0h2m1 0h2m3 0h1m2 0h1m1 0h1m-28 1h1m1 0h1m2 0h1m1 0h1m5 0h1m5 0h1m3 0h3m2 0h1m-28 1h2m1 0h3m3 0h4m1 0h4m2 0h1m1 0h1m2 0h3m-28 1h4m2 0h2m1 0h1m2 0h3m3 0h1m2 0h2m1 0h4m-29 1h1m1 0h2m2 0h1m5 0h1m2 0h1m1 0h3m1 0h1m1 0h3m1 0h2m-29 1h2m1 0h3m1 0h4m1 0h2m1 0h1m4 0h1m1 0h1m1 0h2m1 0h2m-29 1h4m2 0h1m4 0h3m4 0h1m1 0h2m1 0h3m2 0h1m-28 1h1m2 0h2m1 0h1m2 0h4m3 0h1m2 0h2m1 0h1m2 0h1m-27 1h1m1 0h5m1 0h2m2 0h3m3 0h1m3 0h2m2 0h1m-25 1h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h2m1 0h5m-28 1h1m1 0h2m1 0h2m5 0h1m6 0h9m-21 1h1m2 0h1m1 0h4m2 0h2m3 0h2m2 0h1m-29 1h7m1 0h3m2 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m-28 1h1m5 0h1m4 0h3m1 0h1m4 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m5 0h1m2 0h3m2 0h9m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h8m1 0h1m4 0h1m1 0h2m-28 1h1m1 0h3m1 0h1m1 0h1m2 0h3m4 0h1m1 0h1m2 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h1m2 0h1m1 0h2m1 0h2m2 0h2m1 0h1m-28 1h7m4 0h1m3 0h6m2 0h1m3 0h1"/></svg></div></div>
+    <div class="scan">סרקו ושחקו מהטלפון<small>tomizs.com/play</small></div>
+    <div class="prize"><b>המקומות 1–3</b> זוכים בפגישת ליווי אישית עם שקד</div>
+  </aside>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const K_LAST = 'icx_board_last', K_DEMO = 'icx_demo_scores';
+  const list = document.getElementById('list'), live = document.getElementById('live'), liveText = document.getElementById('live-text');
+  const fmt = n => Number(n).toLocaleString('en-US');
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const params = new URLSearchParams(location.search);
+  const every = Math.max(5, Number(params.get('every')) || REFRESH_SECONDS) * 1000;
+
+  // רק שדות ציבוריים, ממוינים גם בצד הדף: ניקוד יורד, ובשוויון נשמר הסדר שהגיע מהשרת (מי ששלח קודם)
+  function clean(top) {
+    return (Array.isArray(top) ? top : [])
+      .filter(r => r && r.display_name && isFinite(r.score))
+      .map((r, i) => ({ display_name: String(r.display_name), company: String(r.company || ''), score: Number(r.score), i }))
+      .sort((a, b) => b.score - a.score || a.i - b.i)
+      .slice(0, 10);
+  }
+
+  const rows = new Map(); // key -> { el, rank, score }
+  function render(top) {
+    const seen = new Map(), keys = new Set();
+    const empty = list.querySelector('.empty');
+    if (!top.length) {
+      rows.forEach(r => r.el.remove()); rows.clear();
+      if (!empty) { const li = document.createElement('li'); li.className = 'empty'; li.innerHTML = '<div>עוד אין תוצאות.<small>מי פותח את הטבלה?</small></div>'; list.appendChild(li); }
+      return;
+    }
+    if (empty) empty.remove();
+    const first = rows.size === 0;
+    top.forEach((r, rank) => {
+      // אין מזהה ציבורי, אז המפתח הוא שם + חברה (עם מונה למקרה של כפילות)
+      const base = r.display_name + '|' + r.company, n = (seen.get(base) || 0) + 1;
+      seen.set(base, n);
+      const key = base + '|' + n;
+      keys.add(key);
+      let row = rows.get(key);
+      if (!row) {
+        const el = document.createElement('li');
+        el.className = 'row enter';
+        el.innerHTML = '<span class="pos"></span><span class="who"><b></b><span></span></span><i class="up" aria-hidden="true"></i><span class="pts"></span>';
+        el.style.setProperty('--i', first ? rank : Math.min(10, rank + 1));
+        list.appendChild(el);
+        row = { el, rank: first ? rank : 99, score: -1 };
+        rows.set(key, row);
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('enter')));
+      }
+      const el = row.el;
+      el.querySelector('.pos').textContent = rank + 1;
+      el.querySelector('.who b').textContent = r.display_name;
+      el.querySelector('.who span').textContent = r.company;
+      el.querySelector('.pts').textContent = fmt(r.score);
+      el.classList.toggle('top3', rank < 3);
+      if (!first && rank < row.rank) { // עלה בטבלה (או נכנס אליה)
+        el.classList.remove('rise'); void el.offsetWidth; el.classList.add('rise');
+        clearTimeout(row.t); row.t = setTimeout(() => el.classList.remove('rise'), 6000);
+      }
+      row.rank = rank; row.score = r.score;
+      requestAnimationFrame(() => el.style.setProperty('--i', rank));
+    });
+    rows.forEach((row, key) => {
+      if (keys.has(key)) return;
+      row.el.classList.add('enter'); row.el.style.setProperty('--i', 10);
+      setTimeout(() => row.el.remove(), 700);
+      rows.delete(key);
+    });
+  }
+
+  async function load() {
+    if (!WEBHOOK_URL) return clean((read(K_DEMO) || []).slice().sort((a, b) => b.score - a.score || a.created_at - b.created_at));
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const res = await fetch(WEBHOOK_URL, { signal: ctrl.signal, cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = JSON.parse(await res.text());
+      if (!data || !Array.isArray(data.top)) throw new Error('bad response');
+      return clean(data.top);
+    } finally { clearTimeout(timer); }
+  }
+
+  let fails = 0, busy = false;
+  async function refresh() {
+    if (busy || document.hidden) return;
+    busy = true;
+    try {
+      const top = await load();
+      fails = 0;
+      live.classList.remove('off'); liveText.textContent = 'מתעדכן בזמן אמת';
+      try { localStorage.setItem(K_LAST, JSON.stringify(top)); } catch (e) {}
+      render(top);
+    } catch (e) {
+      // תקלה ברשת: נשארים עם הטבלה האחרונה שהתקבלה, בלי מסך שגיאה
+      if (++fails >= 3) { live.classList.add('off'); liveText.textContent = 'מתחבר מחדש...'; }
+    } finally { busy = false; }
+  }
+
+  render(clean(read(K_LAST)));
+  refresh();
+  setInterval(refresh, every);
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('online', refresh);
+  window.addEventListener('storage', e => { if (!WEBHOOK_URL && e.key === K_DEMO) refresh(); });
+})();
+</script>
+</body>
+</html>
