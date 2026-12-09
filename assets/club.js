@@ -130,22 +130,25 @@
 // Free first session (9.12): sign-up posts to the site's Make webhook (marked by source), then /club/free/thanks/.
 // The Meta Lead event fires once, on the thanks page, only after a successful send (flag in sessionStorage).
 (function freeSession() {
-  const FLAG = 'tomiz-club-free-lead', THANKS = '/club/free/thanks/';
-  const lead = () => window.fbq && fbq('track', 'Lead', { content_name: 'club-free-2026-12-09' });
+  // The club waitlist reuses this form: data-hook="site" sends to the site's general lead webhook, data-thanks / data-lead set the
+  // thanks page and the Lead event name, and no session date is sent.
+  const FLAG = 'tomiz-club-free-lead';
+  const lead = name => window.fbq && fbq('track', 'Lead', { content_name: name || 'club-free-2026-12-09' });
   if (document.querySelector('[data-page="free-thanks"]')) {
-    let had = false; try { had = !!sessionStorage.getItem(FLAG); sessionStorage.removeItem(FLAG); } catch (e) {}
-    if (had) lead();
+    let had = ''; try { had = sessionStorage.getItem(FLAG) || ''; sessionStorage.removeItem(FLAG); } catch (e) {}
+    if (had) lead(had === '1' ? '' : had);
     return;
   }
   const form = document.getElementById('free-reg');
   if (!form) return;
-  const HOOK = (window.TOMIZ_CLUB && window.TOMIZ_CLUB.free_hook) || window.TOMIZ_WEBHOOK || '';
+  const SITE = form.dataset.hook === 'site', THANKS = form.dataset.thanks || '/club/free/thanks/', NAME = form.dataset.lead || '';
+  const HOOK = SITE ? (window.TOMIZ_WEBHOOK || '') : ((window.TOMIZ_CLUB && window.TOMIZ_CLUB.free_hook) || window.TOMIZ_WEBHOOK || '');
   const note = document.getElementById('free-note'), btn = form.querySelector('button[type=submit]'), label = btn.textContent;
   const T = {
     name: 'נא למלא שם מלא.',
     phone: 'נא למלא מספר טלפון תקין, למשל ⁦050-1234567⁩.',
     email: 'נא למלא כתובת אימייל תקינה, למשל ⁦name@gmail.com⁩.',
-    consent: 'כדי לקבל את הקישור למפגש צריך לאשר קבלת עדכונים.',
+    consent: SITE ? 'כדי שנעדכן אתכם כשההרשמה נפתחת צריך לאשר קבלת עדכונים.' : 'כדי לקבל את הקישור למפגש צריך לאשר קבלת עדכונים.',
     off: 'ההרשמה עוד לא מחוברת. אפשר לכתוב לי בוואטסאפ או במייל ⁦office@tomizs.com⁩',
     fail: 'אופס, ההרשמה לא נשלחה. בדקו את החיבור לאינטרנט ונסו שוב, או כתבו לי בוואטסאפ.'
   };
@@ -179,14 +182,15 @@
     if (!okC) { form.marketing.focus(); return; }
     if (form.website.value) { location.href = THANKS; return; }
     if (!HOOK) { note.textContent = T.off; note.focus(); return; }
-    sending = true; btn.disabled = true; btn.textContent = 'שומרים לכם מקום...';
+    sending = true; btn.disabled = true; btn.textContent = SITE ? 'שולחים...' : 'שומרים לכם מקום...';
     const utm = {};
     new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_') || k === 'src') utm[k] = v; });
     const body = new URLSearchParams({
       name: form.name.value.trim(), phone: form.phone.value.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim(), email: form.email.value.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim(),
-      marketingConsent: form.marketing.checked, source: form.dataset.source, session: '2026-12-09T10:00+02:00',
+      marketingConsent: form.marketing.checked, source: form.dataset.source,
       page: location.pathname, sentAt: new Date().toISOString(), ...utm
     });
+    if (!SITE) body.set('session', '2026-12-09T10:00+02:00');
     const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 15000);
     try {
       await fetch(HOOK, { method: 'POST', mode: 'no-cors', body, signal: ctrl.signal });
@@ -200,10 +204,10 @@
       }
     }
     clearTimeout(timer);
-    let stored = false; try { sessionStorage.setItem(FLAG, '1'); stored = true; } catch (e) {}
-    if (!stored) lead();
+    let stored = false; try { sessionStorage.setItem(FLAG, NAME || '1'); stored = true; } catch (e) {}
+    if (!stored) lead(NAME);
     location.href = THANKS;
   });
-  document.querySelectorAll('a[href="#free"]').forEach(a => a.addEventListener('click', () =>
+  document.querySelectorAll('a[href="#free"], a[href="#join"]').forEach(a => a.addEventListener('click', () =>
     setTimeout(() => form.elements.name.focus({ preventScroll: true }), 450)));
 })();

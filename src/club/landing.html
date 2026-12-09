@@ -3,11 +3,11 @@
     {{TOP}}
     <div class="cl-hero-grid">
       <div>
-        <span class="cl-tag"><i></i>הדרך פנימה: אתגר 5 ימים · 20.12</span>
+        <span class="cl-tag"><i></i>רשימת המתנה פתוחה</span>
         <h1>המקום שבו ה-AI <mark>מתחיל לעבוד בשבילכם</mark></h1>
         <p class="cl-lead">קהילה לבעלי עסקים: כל שבועיים בונים יחד כלי AI אחד שחוסך לכם עבודה, ויוצאים איתו מוכן לשימוש.</p>
-        <a class="cl-btn" id="hero-cta" href="/challenge/?utm_source=site&amp;utm_medium=club-page&amp;utm_campaign=challenge-2012">לאתגר 5 הימים</a>
-        <p class="cl-fine">ההרשמה למועדון סגורה כרגע. מכירים אותו מבפנים דרך אתגר וואטסאפ של 5 ימים, 20-24.12.</p>
+        <a class="cl-btn" id="hero-cta" href="#join">הצטרפו לרשימת ההמתנה</a>
+        <p class="cl-fine">ההרשמה למועדון עוד לא נפתחה · רוצים להתחיל כבר עכשיו? <a href="/challenge/?utm_source=site&amp;utm_medium=club-page&amp;utm_campaign=challenge-2012">אתגר 5 ימים, 20-24.12</a></p>
       </div>
       <div class="cl-card-wrap cl-hide-m" aria-hidden="true">
         <span class="cl-float f1"><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>הצעת המחיר נשלחה</span>
@@ -31,7 +31,7 @@
 <section class="cl-sec cl-free" id="free">
   <div class="wrap cl-free-grid">
     <div class="cl-free-text">
-      <p class="cl-eye">מתחילים באתגר</p>
+      <p class="cl-eye">רוצים להתחיל כבר עכשיו?</p>
       <h2>5 ימים. 5 כלים. <mark>בוואטסאפ.</mark></h2>
       <p class="cl-free-lead">מ-20.12 עד 24.12, כל יום בונים כלי AI אחד לעסק שלכם, 15-30 דקות ביום. ביום הרביעי מצטרפים כאורחים למפגש הלייב של המועדון.</p>
       <ul class="cl-free-list">
@@ -72,9 +72,20 @@
 <section class="cl-sec blush has-deco" id="join">
   <span class="cl-deco star s3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 3v4M21 5h-4"/></svg></span><span class="cl-deco ring r2" aria-hidden="true"></span><span class="cl-deco heart h1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
   <div class="wrap">
-    <h2 style="text-align:center;margin-inline:auto">רוצים להיות במועדון?</h2>
-    <p style="text-align:center;max-width:34rem;margin-inline:auto">כרגע אין הרשמה למועדון. הדרך להכיר אותו מבפנים היא אתגר 5 הימים, ויום 4 שלו קורה בלייב של המועדון.</p>
-    <p style="text-align:center"><a class="cl-btn" href="/challenge/?utm_source=site&amp;utm_medium=club-page&amp;utm_campaign=challenge-2012">לאתגר 5 הימים</a></p>
+    <h2 style="text-align:center;margin-inline:auto"><mark>רשימת ההמתנה</mark></h2>
+    <p style="text-align:center;max-width:34rem;margin-inline:auto">ההרשמה למועדון עוד לא נפתחה. השאירו פרטים, ותהיו הראשונים לשמוע כשהיא נפתחת. בלי תשלום ובלי התחייבות.</p>
+    <form id="free-reg" class="cl-form" style="margin-inline:auto;max-width:28rem" novalidate data-source="TomiZ Club: רשימת המתנה" data-hook="site" data-thanks="/club/waitlist/thanks/" data-lead="club-waitlist">
+      <h3>אני ברשימה</h3>
+      <div class="cl-field"><label for="f-name">שם מלא</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err"><p class="cl-err" id="f-name-err"></p></div>
+      <div class="cl-field"><label for="f-phone">טלפון</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required aria-describedby="f-phone-err"><p class="cl-err" id="f-phone-err"></p></div>
+      <div class="cl-field"><label for="f-mail">אימייל</label><input id="f-mail" name="email" type="email" autocomplete="email" dir="ltr" required aria-describedby="f-mail-err"><p class="cl-err" id="f-mail-err"></p></div>
+      <div class="hp" aria-hidden="true"><label for="f-web">אתר<input id="f-web" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="cl-consent" for="f-ok"><input id="f-ok" name="marketing" type="checkbox" required aria-describedby="f-ok-err"> אני מסכים/ה לקבל מ-TomiZ עדכון כשההרשמה למועדון נפתחת, טיפים ל-AI בעסק ועדכונים (אפשר להסיר בכל רגע)</label>
+      <p class="cl-err" id="f-ok-err"></p>
+      <button class="cl-btn" type="submit">הצטרפו לרשימת ההמתנה</button>
+      <p class="cl-fine">פרטים נוספים ב<a href="/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</p>
+      <div class="cl-note-msg" id="free-note" role="alert" tabindex="-1"></div>
+    </form>
   </div>
 </section>
 
@@ -85,11 +96,11 @@
     <div class="cl-faq">
       <details><summary>אין לי רקע טכנולוגי. זה מתאים לי?</summary><p>כן. הכלים נבנים צעד אחרי צעד, ואפשר לשאול כל שאלה בקבוצה.</p></details>
       <details><summary>מה אם לא מצליחים להגיע למפגש?</summary><p>כל מפגש מוקלט ועולה לאתר החברים.</p></details>
-      <details><summary>איך מצטרפים למועדון?</summary><p>כרגע אין הרשמה למועדון. מתחילים באתגר 5 הימים, 20-24.12.</p></details>
+      <details><summary>איך מצטרפים למועדון?</summary><p>ההרשמה עוד לא נפתחה. מי שברשימת ההמתנה שומעים ראשונים כשהיא נפתחת. ובינתיים אפשר להתחיל באתגר 5 הימים, 20-24.12.</p></details>
     </div>
   </div>
 </section>
 
 {{FOOT}}
 
-<div class="cl-stick" aria-hidden="true"><a class="cl-btn" href="/challenge/?utm_source=site&amp;utm_medium=club-page&amp;utm_campaign=challenge-2012" tabindex="-1">אתגר 5 ימים · 20.12</a></div>
+<div class="cl-stick" aria-hidden="true"><a class="cl-btn" href="#join" tabindex="-1">רשימת ההמתנה למועדון</a></div>
