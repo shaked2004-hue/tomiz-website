@@ -401,8 +401,9 @@ def sales_page(body, title, desc, path, members=None):
 '''
     return strip_draft(html)
 
-CLUB_DESC = 'קהילה לבעלי עסקים: מפגש לייב כל שבועיים, אתר חברים עם כלים מוכנים וקבוצת וואטסאפ לליווי. המפגש הראשון, 9.12, פתוח לכולם בחינם.'
+CLUB_DESC = 'קהילה לבעלי עסקים: מפגש לייב כל שבועיים, אתר חברים עם כלים מוכנים וקבוצת וואטסאפ לליווי. רשימת ההמתנה פתוחה.'
 write('/club/', sales_page(read('club/landing.html'), 'TomiZ Club · המקום שבו ה-AI מתחיל לעבוד בשבילכם', CLUB_DESC, '/club/'))
+write('/club/waitlist/thanks/', sales_page(read('club/waitlist-thanks.html'), 'נרשמתם לרשימת ההמתנה · TomiZ Club', 'ההרשמה לרשימת ההמתנה של TomiZ Club התקבלה.', '/club/waitlist/thanks/'))
 write('/club/terms/', sales_page(read('club/terms.html'), 'תקנון ומדיניות ביטול · TomiZ Club', 'תנאי ההצטרפות, החיוב והביטול של TomiZ Club.', '/club/terms/'))
 write('/club/free/thanks/', sales_page(read('club/free-thanks.html'), 'נרשמתם למפגש החינמי · TomiZ Club', 'ההרשמה למפגש הפתיחה החינמי של TomiZ Club התקבלה.', '/club/free/thanks/'))
 write('/club/thanks/', sales_page(read('club/thanks.html'), 'ברוכים הבאים · TomiZ Club', 'ההצטרפות ל-TomiZ Club התקבלה.', '/club/thanks/'))
