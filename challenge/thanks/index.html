@@ -118,7 +118,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body class="wb">
-<div class="draft">טיוטה לעיון · לא באוויר · קישור הקבוצה עוד לא מחובר</div>
+<div class="draft">טיוטה לעיון · לא באוויר</div>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <main id="main" tabindex="-1">
 <section class="wb-hero">
@@ -128,7 +128,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
       <span class="wb-badge">אתגר 5 ימים · 20.12 עד 24.12</span>
       <h1>אתם <mark>בפנים!</mark></h1>
       <p class="wb-sub">התשלום התקבל. הצעד האחרון: מצטרפים לקבוצת הוואטסאפ של האתגר. שם יגיע ביום ראשון 20.12 בשעה 09:00 הסרטון והמשימה של יום 1.</p>
-      <a class="wb-btn" href="{{WA_GROUP}}" target="_blank" rel="noopener">הצטרפות לקבוצת האתגר</a>
+      <a class="wb-btn" href="https://chat.whatsapp.com/Bx5N3s9ZK0G1AYgwF2uTtu" target="_blank" rel="noopener">הצטרפות לקבוצת האתגר</a>
       <p class="ce-member">יש שאלה? <a href="https://wa.me/972525012413?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%A7%D7%93%2C%20%D7%A0%D7%A8%D7%A9%D7%9E%D7%AA%D7%99%20%D7%9C%D7%90%D7%AA%D7%92%D7%A8%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94" target="_blank" rel="noopener">כתבו לי בוואטסאפ</a>.</p>
     </div>
   </div>
@@ -137,5 +137,38 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
   <div class="wrap"><img src="/assets/logo_light.png" width="102" height="30" alt="TomiZ" loading="lazy"><span>© TomiZ · <a href="/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a></span></div>
 </footer>
 </main>
+<script>window.TOMIZ_COURSE_WEBHOOK="https://hook.eu1.make.com/44cdo9onnfncceyevc7yseovxt4h375t"</script>
+<script>
+// After payment: tell Make once (status "paid"), so the buyer is recorded as paid.
+// Works also when this device has no saved details (e.g. paid from a reminder email): then it sends what Hyp returns.
+(function () {
+  const q = new URLSearchParams(location.search);
+  const hypId = q.get('Id') || '';
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem('tomiz_purchase') || 'null'); } catch (e) {}
+  if (d && (d.product !== 'ch-2012' || d.sent)) d = null;
+  if (!d) {
+    if (!hypId) return;
+    try { if (localStorage.getItem('tomiz_paid_' + hypId)) return; } catch (e) {}
+    let email = '';
+    q.forEach(v => { if (!email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) email = v.trim(); });
+    const name = [q.get('ClientName'), q.get('ClientLName')].filter(Boolean).join(' ') || q.get('Fild1') || '';
+    d = { name: name, email: email, phone: q.get('cell') || q.get('phone') || '', noLocal: true };
+  }
+  const body = new URLSearchParams({
+    name: d.name || '', email: d.email || '', phone: d.phone || '',
+    source: 'אתגר 5 ימים 20.12 · שולם', status: 'paid', course: '2026-12-20T09:00+02:00', price: '19',
+    message: (d.noLocal ? 'שולם בלי פרטים שמורים במכשיר' + (d.email ? '' : ' – אין אימייל') : '') + (hypId ? ' | Hyp Id ' + hypId : ''),
+    page: location.pathname, sentAt: new Date().toISOString()
+  });
+  fetch(window.TOMIZ_COURSE_WEBHOOK, { method: 'POST', mode: 'no-cors', body }).then(() => {
+    try {
+      if (hypId) localStorage.setItem('tomiz_paid_' + hypId, '1');
+      if (!d.noLocal) { d.sent = true; localStorage.setItem('tomiz_purchase', JSON.stringify(d)); }
+    } catch (e) {}
+  }).catch(() => {});
+  if (window.fbq) fbq('track', 'Purchase', { content_name: 'challenge-5-days-2026-12-20', value: 19, currency: 'ILS' });
+})();
+</script>
 </body>
 </html>
