@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2D5A52">
+<title>בנק הפרומפטים של TomiZ</title>
+<meta name="description" content="פרומפטים מוכנים להעתקה למנהלים, למשאבי אנוש, לגיוס, לרווחה, ליחסי עבודה, לרכש ולוועדי עובדים.">
+<meta property="og:title" content="בנק הפרומפטים של TomiZ">
+<meta property="og:description" content="פרומפטים מוכנים להעתקה, לפי תחום. מעתיקים, מחליפים את מה שבסוגריים ומדביקים.">
+<meta property="og:image" content="https://tomizs.com/assets/og.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap">
+<style>
+:root {
+  --green: #2D5A52;
+  --cream: #F9F7F2;
+  --pink: #E94E77;
+  --white: #FFFFFF;
+  --green-08: rgba(45, 90, 82, .08);
+  --green-15: rgba(45, 90, 82, .15);
+  --green-60: rgba(45, 90, 82, .7);
+  --pink-12: rgba(233, 78, 119, .12);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  color: var(--green); background: var(--cream); overflow-x: hidden; -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }
+body { position: relative; }
+/* העיגול בתוך מעטפת חתוכה: ב-RTL אלמנט שבולט שמאלה יוצר גלילה רוחבית */
+.bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.deco { position: absolute; border-radius: 50%; }
+.deco.a { width: 260px; height: 260px; background: var(--green-08); top: -110px; left: -90px; }
+.wrap { position: relative; z-index: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 20px 40px; }
+.top img { height: 34px; width: auto; display: block; }
+h1 { margin: 26px 0 10px; font-size: clamp(34px, 9.5vw, 50px); font-weight: 900; line-height: 1.12; letter-spacing: -.01em; }
+h1 span { color: var(--pink); }
+.lead { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.55; }
+.how { margin: 18px 0 0; padding: 14px 16px; background: var(--white); border: 1.5px solid var(--green-08); border-radius: 18px; font-size: 15px; line-height: 1.6; }
+.how b { font-weight: 800; }
+.how mark { background: var(--pink-12); color: inherit; border-radius: 6px; padding: 0 5px; font-weight: 700; }
+
+.chips { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; overflow-x: auto; margin: 18px -20px 0; padding: 10px 20px; background: var(--cream); scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--green-15); background: var(--white); font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--cream); }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+
+.group { margin-top: 22px; }
+.group h2 { margin: 0 0 4px; font-size: 24px; font-weight: 900; }
+.group h2::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--pink); margin-inline-end: 8px; vertical-align: middle; }
+.group .note { margin: 0 0 10px; font-size: 14px; color: var(--green-60); }
+.grid { display: grid; gap: 12px; }
+@media (min-width: 680px) { .grid { grid-template-columns: 1fr 1fr; } }
+.card { background: var(--white); border: 1.5px solid var(--green-08); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.3; }
+.card p { margin: 0; flex: 1; padding: 12px 14px; background: var(--cream); border-radius: 14px; font-size: 15px; line-height: 1.6; white-space: pre-line; }
+.card p mark { background: var(--pink-12); color: inherit; border-radius: 6px; padding: 0 4px; font-weight: 700; }
+.copy { align-self: flex-start; min-height: 48px; padding: 10px 22px; border: 0; border-radius: 999px; background: var(--green); color: var(--cream); font-size: 16px; font-weight: 800; cursor: pointer; transition: transform .12s; }
+.copy:active { transform: scale(.97); }
+.copy.done { background: var(--pink); color: var(--white); }
+
+.safe { margin-top: 26px; padding: 16px 18px; border-radius: 20px; border: 2px solid var(--green); font-size: 15px; line-height: 1.6; }
+.safe b { font-weight: 800; }
+.cta { margin-top: 16px; padding: 24px 20px; border-radius: 26px; background: var(--green); color: var(--cream); position: relative; overflow: hidden; }
+.cta::after { content: ''; position: absolute; width: 130px; height: 130px; border-radius: 50%; background: var(--pink); opacity: .9; bottom: -70px; left: -40px; }
+.cta h2 { margin: 0 0 8px; font-size: 26px; font-weight: 900; line-height: 1.2; }
+.cta p { margin: 0 0 16px; font-size: 16px; line-height: 1.55; }
+.cta a { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border-radius: 999px; background: var(--cream); color: var(--green); font-size: 17px; font-weight: 800; text-decoration: none; }
+footer { margin-top: 22px; text-align: center; font-size: 13px; color: var(--green-60); }
+footer a { color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="bg"><div class="deco a"></div></div>
+<div class="wrap">
+  <header class="top"><a href="/" aria-label="TomiZ דף הבית"><img src="/assets/logo_dark.png" width="115" height="34" alt="TomiZ"></a></header>
+
+  <h1>בנק <span>הפרומפטים</span></h1>
+  <p class="lead">פרומפטים מוכנים לעבודה, לפי תחום. מעתיקים, מדביקים בכלי ה-AI שלכם ומתחילים.</p>
+  <p class="how"><b>איך משתמשים:</b> לוחצים על "העתקה", מדביקים ב-ChatGPT, ב-Copilot, ב-Claude או ב-Gemini, ומחליפים את מה שמסומן <mark>[בסוגריים]</mark> בפרטים שלכם.</p>
+
+  <nav class="chips" id="chips" aria-label="סינון לפי תחום"></nav>
+  <main id="groups"></main>
+
+  <p class="safe"><b>לפני שמדביקים:</b> לא מכניסים לכלים חינמיים מידע רגיש של הארגון או פרטים מזהים של עובדים. תמיד קוראים את התוצאה ובודקים עובדות, מספרים ומקורות. בנושאים משפטיים התוצאה היא טיוטה בלבד, ולא תחליף לייעוץ משפטי.</p>
+
+  <section class="cta">
+    <h2>רוצים שכל הצוות יעבוד ככה?</h2>
+    <p>TomiZ מלווה ארגונים בהטמעת AI: הדרכות, Copilot, סוכנים ואוטומציות.</p>
+    <a href="/orgs/#contact">בואו נדבר</a>
+  </section>
+  <footer><a href="/">tomizs.com</a> · <a href="mailto:office@tomizs.com">office@tomizs.com</a></footer>
+</div>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  // כדי להוסיף או לערוך פרומפט: מוסיפים שורה { t: 'כותרת', p: 'הפרומפט' } בקבוצה המתאימה. מה שבתוך [סוגריים] מודגש בדף.
+  const GROUPS = [
+    { id: 'all', name: 'לכל מנהל', prompts: [
+      { t: 'סיכום ישיבה', p: 'סכם את התמלול המצורף: החלטות, משימות עם אחראי ותאריך, ושאלות פתוחות. בטבלה.' },
+      { t: 'מייל רגיש', p: 'נסח מייל ל[נמען ותפקידו] בנושא [הנושא]. המטרה: [מה אני רוצה שיקרה אחרי המייל]. טון ענייני ומכבד, עד 120 מילים. תן לי 2 גרסאות: אחת ישירה ואחת רכה יותר.' },
+      { t: 'הכנה לשיחה קשה', p: 'אני [התפקיד שלי] ועומדת לנהל שיחה עם [עובד/ספק/מנהל] על [הנושא]. עזור לי להתכונן: משפט פתיחה, 3 מסרים עיקריים, התנגדויות צפויות ואיך לענות עליהן, ואיך לסיים עם צעד הבא ברור.' },
+      { t: 'מסמך ארוך בדקה', p: 'קרא את המסמך המצורף. תן לי: (1) סיכום ב-5 שורות, (2) מה נדרש ממני ועד מתי, (3) סיכונים או נקודות שכדאי לבדוק, (4) 3 שאלות שכדאי לשאול את מי שכתב אותו.' },
+      { t: 'מרעיון לתוכנית עבודה', p: 'המטרה שלי: [המטרה] עד [תאריך]. המשאבים: [צוות, תקציב, כלים]. בנה תוכנית עבודה בטבלה: שלב, משימות, אחראי, משך ותוצר. סמן את 3 הסיכונים העיקריים והצע איך לצמצם אותם.' }
+    ] },
+    { id: 'hr', name: 'משאבי אנוש', prompts: [
+      { t: 'טיוטה ראשונה של נוהל', p: 'נסח טיוטה ראשונה של נוהל [שם הנוהל] לחברה של [מספר] עובדים בתחום [התחום]. מבנה: מטרה, על מי חל, עקרונות, תהליך שלב אחר שלב, תחומי אחריות ושאלות נפוצות. שפה פשוטה וברורה. סמן ב-[לבדיקה] כל נקודה שדורשת בדיקה משפטית.' },
+      { t: 'תוכנית קליטה לעובד חדש', p: 'בנה תוכנית קליטה ל-30 הימים הראשונים של [תפקיד] במחלקת [מחלקה]. בטבלה לפי שבועות: מטרות, פגישות, הדרכות, מי אחראי, ואיך נדע בסוף כל שבוע שהקליטה מתקדמת טוב.' },
+      { t: 'משוב לעובד', p: 'עזור לי לנסח משוב ל[תפקיד העובד]. מה עובד טוב: [נקודות]. מה צריך להשתפר: [נקודות]. נסח משוב ענייני ומכבד, עם דוגמה קונקרטית לכל נקודה, ציפייה ברורה להמשך והצעה לתמיכה מצידי.' },
+      { t: 'ניתוח סקר עובדים', p: 'מצורפות תשובות פתוחות מסקר עובדים, בלי פרטים מזהים. זהה את 5 הנושאים שחוזרים הכי הרבה. לכל נושא: כמה פעמים עלה, ציטוט מייצג אחד, והצעה לפעולה אחת שאפשר להתחיל בה החודש.' }
+    ] },
+    { id: 'recruit', name: 'גיוס ומיתוג מעסיק', prompts: [
+      { t: 'מודעת דרושים', p: 'כתוב מודעת דרושים ל[תפקיד] בחברת [תחום] של [מספר] עובדים: טון חם, עד 120 מילים, 5 דרישות חובה. פתח במשפט שמסביר למה כדאי לעבוד אצלנו: [היתרון שלנו].' },
+      { t: 'שאלות לראיון', p: 'אני מראיינת מועמדים ל[תפקיד]. הכישורים החשובים: [3 כישורים]. כתוב 8 שאלות התנהגותיות ("ספר/י לי על מקרה שבו..."), ולכל שאלה מה מאפיין תשובה חזקה ומה צריך להדליק נורה.' },
+      { t: 'פנייה למועמד בלינקדאין', p: 'כתוב הודעת פנייה ראשונה בלינקדאין למועמד/ת לתפקיד [תפקיד]. מה משך אותי בפרופיל: [פרט]. עד 60 מילים, אישי ולא שיווקי, עם שאלה פתוחה אחת בסוף.' },
+      { t: 'תשובה שלילית מכבדת', p: 'נסח מייל תשובה שלילית למועמד/ת שהגיע/ה לשלב [שלב] בתהליך ל[תפקיד]. טון מכבד ואנושי, בלי קלישאות, עם משפט אחד של משוב בונה: [המשוב]. עד 90 מילים.' },
+      { t: 'פוסט מיתוג מעסיק', p: 'כתוב פוסט ללינקדאין על [אירוע, הישג או סיפור של עובד] אצלנו. המטרה: שמועמדים ירגישו איך זה לעבוד כאן. גוף ראשון, עד 120 מילים, בלי סיסמאות, ובסוף שאלה שמזמינה תגובות.' }
+    ] },
+    { id: 'welfare', name: 'רווחה וחוויית עובד', prompts: [
+      { t: 'רעיונות לאירוע צוות', p: 'אני מתכננת [סוג האירוע] ל-[מספר] עובדים, בתקציב של [סכום] לאדם, ב[חודש]. הצע 6 רעיונות שונים זה מזה בטבלה: מה עושים, עלות משוערת, למי זה מתאים ומה צריך להכין מראש.' },
+      { t: 'הודעה לעובדים', p: 'נסח הודעה לעובדים על [הנושא]. מה חשוב שיבינו: [נקודות]. מה הם צריכים לעשות ועד מתי: [פעולה ותאריך]. עד 100 מילים, טון חם וברור. תן לי גרסה למייל וגרסה קצרה לוואטסאפ.' },
+      { t: 'תוכנית רווחה שנתית', p: 'בנה לוח רווחה שנתי לחברה של [מספר] עובדים, בתקציב שנתי של [סכום]. בטבלה לפי חודשים: פעילות, מטרה, עלות משוערת ואיך נמדוד הצלחה. שלב חגים, ימי מודעות ופעילויות לחיזוק חוסן.' },
+      { t: 'שאלון חוויית עובד קצר', p: 'כתוב שאלון קצר (עד 8 שאלות) לבדיקת חוויית העובד אחרי [אירוע או תהליך]. שלב שאלות דירוג ושאלה פתוחה אחת. הוסף משפט פתיחה שמסביר לעובדים למה כדאי להם לענות.' }
+    ] },
+    { id: 'labor', name: 'יחסי עבודה', prompts: [
+      { t: 'סיכום שיחת בירור', p: 'סכם את רשימות השיחה המצורפות לסיכום מסודר: רקע, עיקרי הדברים של כל צד, מה סוכם, משימות להמשך ותאריכים. שפה עניינית וניטרלית, בלי פרשנות ובלי מסקנות.' },
+      { t: 'הסבר פשוט לסעיף בהסכם', p: 'הסבר בשפה פשוטה את הסעיף המצורף מתוך [הסכם קיבוצי או נוהל]: מה הוא אומר בפועל, על מי הוא חל, ואילו שאלות הוא משאיר פתוחות. הוסף רשימה של נקודות שכדאי לבדוק עם יועץ משפטי.' },
+      { t: 'הכנה למשא ומתן', p: 'אני מתכוננת לפגישה עם [נציגות העובדים או ההנהלה] בנושא [הנושא]. העמדה שלנו: [העמדה]. עזור לי למפות: האינטרסים של כל צד, 3 הצעות פשרה אפשריות, ושאלות שכדאי לשאול כדי להבין מה באמת חשוב לצד השני.' },
+      { t: 'מכתב זימון', p: 'נסח טיוטת מכתב זימון ל[סוג הפגישה] לעובד/ת בתפקיד [תפקיד], לתאריך [תאריך]. כלול: מטרת הפגישה, הנושאים שיעלו והזכות להגיב ולהביא מלווה. טון ענייני ומכבד. סמן ב-[לבדיקה] כל ניסוח שדורש אישור משפטי.' }
+    ] },
+    { id: 'purchase', name: 'רכש וקניינות', prompts: [
+      { t: 'השוואת הצעות מחיר', p: 'השווה בין 3 הצעות המחיר המצורפות בטבלה: מחיר, זמן אספקה, תנאי תשלום ואחריות. סמן סיכונים.' },
+      { t: 'בקשה להצעת מחיר', p: 'נסח בקשה להצעת מחיר (RFQ) עבור [מוצר או שירות]. כלול: תיאור הצורך, כמויות, מפרט נדרש, לוח זמנים, תנאי תשלום רצויים, מה חייב להופיע בהצעה ומועד אחרון להגשה: [תאריך].' },
+      { t: 'הכנה למשא ומתן עם ספק', p: 'אני לקראת משא ומתן עם ספק של [מוצר או שירות]. ההצעה שלו: [עיקרי ההצעה]. היעד שלי: [היעד]. הצע 5 מנופים למשא ומתן, מה אפשר לתת בתמורה, ואיך לפתוח את השיחה.' },
+      { t: 'קריאת חוזה ספק', p: 'קרא את החוזה המצורף וסכם בטבלה: התחייבויות שלנו, התחייבויות הספק, מועדים, קנסות ותנאי יציאה. סמן סעיפים חריגים או חד-צדדיים שכדאי להעביר לבדיקה משפטית.' },
+      { t: 'הערכת ספק', p: 'בנה טופס הערכת ספק רבעוני עבור [סוג הספק]: 6 עד 8 קריטריונים (איכות, עמידה בזמנים, שירות, מחיר ועוד), סולם ציונים 1 עד 5 עם הסבר לכל ציון, ומקום להערות ולצעדים להמשך.' }
+    ] },
+    { id: 'union', name: 'ועדי עובדים', prompts: [
+      { t: 'עדכון לעובדים', p: 'נסח עדכון מהוועד לעובדים על [הנושא]. מה הושג: [פרטים]. מה עוד פתוח: [פרטים]. טון חברי וברור, עד 120 מילים. הוסף גרסה קצרה לוואטסאפ.' },
+      { t: 'השוואת הצעות לנופש או למתנות חג', p: 'השווה בין ההצעות המצורפות ל[נופש או מתנות חג] בטבלה: מחיר לעובד, מה כלול, תנאי ביטול, גמישות והערות. סמן מה ההצעה המשתלמת ביותר ולמה.' },
+      { t: 'סקר העדפות', p: 'כתוב סקר קצר (עד 6 שאלות) לבדיקת העדפות העובדים לגבי [הנושא]. שאלות סגורות עם אפשרויות, ושאלה פתוחה אחת. הוסף משפט פתיחה קצר שמזמין לענות.' },
+      { t: 'סיכום ישיבת ועד', p: 'סכם את רשימות ישיבת הוועד המצורפות: נושאים שעלו, החלטות, משימות עם אחראי ותאריך, ונושאים לישיבה הבאה. בטבלה, בשפה פשוטה.' }
+    ] }
+  ];
+
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const mark = s => esc(s).replace(/\[[^\]]+\]/g, m => '<mark>' + m + '</mark>');
+  const chips = document.getElementById('chips'), groups = document.getElementById('groups'), live = document.getElementById('live');
+
+  function chip(id, name, pressed) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = name; b.dataset.id = id;
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    b.addEventListener('click', () => filter(id));
+    chips.appendChild(b);
+  }
+  chip('', 'הכול', true);
+  GROUPS.forEach(g => {
+    chip(g.id, g.name, false);
+    const sec = document.createElement('section');
+    sec.className = 'group'; sec.id = g.id;
+    sec.innerHTML = '<h2>' + esc(g.name) + '</h2><div class="grid"></div>';
+    const grid = sec.querySelector('.grid');
+    g.prompts.forEach(pr => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = '<h3>' + esc(pr.t) + '</h3><p>' + mark(pr.p) + '</p>';
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'copy'; btn.textContent = 'העתקה';
+      btn.setAttribute('aria-label', 'העתקת הפרומפט: ' + pr.t);
+      btn.addEventListener('click', () => copy(pr.p, btn));
+      card.appendChild(btn);
+      grid.appendChild(card);
+    });
+    groups.appendChild(sec);
+  });
+
+  function filter(id) {
+    [...chips.children].forEach(c => c.setAttribute('aria-pressed', c.dataset.id === id ? 'true' : 'false'));
+    [...groups.children].forEach(s => { s.hidden = !!id && s.id !== id; });
+    try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {}
+    const top = chips.getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > top) window.scrollTo(0, top);
+  }
+  async function copy(text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      // דפדפנים ישנים או דף בלי הרשאת לוח
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      ta.remove();
+    }
+    btn.textContent = ok ? 'הועתק' : 'לא הצלחנו להעתיק, סמנו את הטקסט ידנית';
+    btn.classList.toggle('done', ok);
+    live.textContent = ok ? 'הפרומפט הועתק' : 'ההעתקה נכשלה';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.textContent = 'העתקה'; btn.classList.remove('done'); }, 2200);
+  }
+  const start = location.hash.slice(1);
+  if (GROUPS.some(g => g.id === start)) filter(start);
+})();
+</script>
+</body>
+</html>

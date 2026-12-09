@@ -11,3 +11,14 @@
   for = "/files/*.ics"
   [headers.values]
     Content-Type = "text/calendar; charset=utf-8"
+
+# ICX 2027 booth game: short addresses for the roll-up QR code and the booth screen
+[[redirects]]
+  from = "/play"
+  to = "/game.html"
+  status = 200
+
+[[redirects]]
+  from = "/board"
+  to = "/leaderboard.html"
+  status = 200
