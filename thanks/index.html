@@ -117,13 +117,13 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
 <script>
 // One success page for every Hyp payment: send each buyer to the thank-you page of what they just bought.
 (function () {
-  const PAGES = { 'ws-2512': '/ai-agents/thanks/', 'ce-1412': '/claude-edit/thanks/' };
+  const PAGES = { 'ws-2512': '/ai-agents/thanks/', 'ce-1412': '/claude-edit/thanks/', 'ch-2012': '/challenge/thanks/' };
   try {
     const d = JSON.parse(localStorage.getItem('tomiz_purchase') || 'null');
     if (d && !d.sent && PAGES[d.product] && Date.now() - (d.at || 0) < 7 * 24 * 3600 * 1000) { location.replace(PAGES[d.product] + location.search); return; }
   } catch (e) {}
   // No saved details on this device (paid from another phone, or from a reminder email): recognise the product by the amount Hyp sends back.
-  const q = new URLSearchParams(location.search), AMOUNTS = { '89': 'ce-1412' };
+  const q = new URLSearchParams(location.search), AMOUNTS = { '89': 'ce-1412', '19': 'ch-2012' };
   const prod = AMOUNTS[String(parseFloat(q.get('Amount') || ''))];
   if (prod && (q.get('CCode') === null || q.get('CCode') === '0')) location.replace(PAGES[prod] + location.search);
 })();
