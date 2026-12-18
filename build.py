@@ -109,6 +109,12 @@ def page(body, title, desc, path, nav, lang='he', image='/assets/og.png'):
     robots = '' if LIVE else '<meta name="robots" content="noindex,nofollow">\n'
     hook = f'<script>window.TOMIZ_WEBHOOK={json.dumps(WEBHOOK)}</script>\n' if WEBHOOK else ''
     pixel = META_PIXEL if LIVE else ''
+    # hreflang: both language versions + x-default (Hebrew), only when the page has a real twin
+    he_path, en_path = (alt, path) if en else (path, alt)
+    twin = alt != ('/' if en else '/en/') or path in ('/', '/en/')
+    hreflang = (f'<link rel="alternate" hreflang="he" href="{SITE}{he_path}">\n'
+                f'<link rel="alternate" hreflang="en" href="{SITE}{en_path}">\n'
+                f'<link rel="alternate" hreflang="x-default" href="{SITE}{he_path}">\n') if twin else ''
     html = f'''<!doctype html>
 <html lang="{lang}" dir="{'ltr' if en else 'rtl'}">
 <head>
@@ -117,8 +123,7 @@ def page(body, title, desc, path, nav, lang='he', image='/assets/og.png'):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {robots}<link rel="canonical" href="{SITE}{path}">
-<link rel="alternate" hreflang="{'he' if en else 'en'}" href="{SITE}{alt}">
-<meta property="og:title" content="{title}">
+{hreflang}<meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{SITE}{image}">

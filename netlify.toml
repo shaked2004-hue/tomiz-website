@@ -22,3 +22,8 @@
   from = "/board"
   to = "/leaderboard.html"
   status = 200
+
+# Home page opens in English outside Israel (by IP country). Logic and exceptions in the file.
+[[edge_functions]]
+  path = "/"
+  function = "geo-lang"
