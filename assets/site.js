@@ -265,3 +265,10 @@ document.querySelectorAll('.rail a[href^="/"]').forEach(a => {
     });
   });
 })();
+
+// Language switch: remember the visitor's choice so the home page does not send them
+// back by country (netlify/edge-functions/geo-lang.js reads this cookie). Technical cookie, no personal data.
+document.querySelectorAll('header a.en').forEach(a => a.addEventListener('click', () => {
+  const lang = document.documentElement.lang === 'en' ? 'he' : 'en';
+  document.cookie = `tomiz_lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
+}));
