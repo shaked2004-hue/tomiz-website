@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TomiZ//Webinar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:webinar-2027-01-12-en@tomizs.com
+DTSTAMP:20261224T000000Z
+DTSTART:20270112T080000Z
+DTEND:20270112T084500Z
+SUMMARY:One Real Process. One AI Agent. You Approve Everything. · TomiZ we
+ binar
+DESCRIPTION:Free live webinar on Zoom with Shaked Volozinski Lanes (TomiZ).
+  The Zoom link will be emailed to you before the webinar. Bring one proces
+ s in your business that you would like to hand to AI.
+LOCATION:Zoom (link sent by email)
+URL:https://tomizs.com/en/webinar/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The TomiZ webinar starts in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
