@@ -262,12 +262,12 @@ open(os.path.join(ROOT, WEBINAR['ics'].strip('/')), 'w', encoding='utf-8', newli
 EN_WEBINAR = {
     'title': 'One Real Process. One AI Agent. You Approve Everything.',
     'start': '20270112T080000Z', 'end': '20270112T084500Z',  # Tue 12.1.2027, 10:00-10:45 Israel time (UTC+2) = 12:00 Dubai, 13:30 India, 16:00 Singapore
-    'details': 'Free live webinar on Zoom with Shaked Volozinski Lanes (TomiZ). The Zoom link will be emailed to you before the webinar. Bring one process in your business that you would like to hand to AI.',
-    'location': 'Zoom (link sent by email)',
+    'details': 'Free live online webinar with Shaked Volozinski Lanes (TomiZ). The link to join will be emailed to you before the webinar. Bring one process in your business that you would like to hand to AI.',
+    'location': 'Online (link sent by email)',
     'ics': '/files/tomiz-webinar-2027-01-12-en.ics',
 }
 EN_WEBINAR_PAGES = {
-    'landing': ('/en/webinar/', 'Free webinar: One Real Process. One AI Agent. You Approve Everything. · TomiZ', 'A free 45-minute live session on Zoom, Tue Jan 12, 2027: watch one real business process handed to an AI agent, with a human approving every step.'),
+    'landing': ('/en/webinar/', 'Free webinar: One Real Process. One AI Agent. You Approve Everything. · TomiZ', 'A free 45-minute live online session, Tue Jan 12, 2027: watch one real business process handed to an AI agent, with a human approving every step.'),
     'thanks': ('/en/webinar/thanks/', "You're in! · One Real Process. One AI Agent. · TomiZ", 'Your webinar registration was received.'),
 }
 EN_GCAL = 'https://calendar.google.com/calendar/render?' + urllib.parse.urlencode({
