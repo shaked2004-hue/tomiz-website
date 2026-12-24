@@ -216,12 +216,14 @@ def ics():
              'END:VEVENT', 'END:VCALENDAR']
     return '\r\n'.join(fold(l) for l in lines) + '\r\n'
 
-def landing(body, title, desc, path):
-    banner = '' if LIVE else '<div class="draft">טיוטה לעיון · לא באוויר</div>\n'
+def landing(body, title, desc, path, lang='he', gcal=None, ics_path=None):
+    en = lang == 'en'
+    banner = '' if LIVE else ('<div class="draft">Draft for review · not live</div>\n' if en else '<div class="draft">טיוטה לעיון · לא באוויר</div>\n')
     hook = f'<script>window.TOMIZ_WEBINAR_WEBHOOK={json.dumps(WEBINAR_WEBHOOK)}</script>\n'
     pixel = META_PIXEL if LIVE else ''
+    attrs, locale, skip = ('lang="en" dir="ltr"', 'en_US', 'Skip to content') if en else ('lang="he" dir="rtl"', 'he_IL', 'דילוג לתוכן')
     html = f'''<!doctype html>
-<html lang="he" dir="rtl">
+<html {attrs}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -233,7 +235,7 @@ def landing(body, title, desc, path):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{SITE}/assets/og.png">
-<meta property="og:locale" content="he_IL">
+<meta property="og:locale" content="{locale}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -242,7 +244,7 @@ def landing(body, title, desc, path):
 <link rel="stylesheet" href="/assets/webinar.css">
 {pixel}</head>
 <body class="wb">
-<a class="skip" href="#main">דילוג לתוכן</a>
+<a class="skip" href="#main">{skip}</a>
 {banner}<main id="main" tabindex="-1">
 {body}
 </main>
@@ -250,11 +252,49 @@ def landing(body, title, desc, path):
 </body>
 </html>
 '''
-    return strip_draft(html.replace('{{GCAL}}', GCAL.replace('&', '&amp;')).replace('{{ICS}}', WEBINAR['ics']))
+    return strip_draft(html.replace('{{GCAL}}', (gcal or GCAL).replace('&', '&amp;')).replace('{{ICS}}', ics_path or WEBINAR['ics']))
 
 for name, (path, title, desc) in WEBINAR_PAGES.items():
     write(path, landing(read(f'webinar/{name}.html'), title, desc, path))
 open(os.path.join(ROOT, WEBINAR['ics'].strip('/')), 'w', encoding='utf-8', newline='').write(ics())
+
+# ---- English webinar 12.1.2027 (abroad audience): /en/webinar/ + /en/webinar/thanks/, same webhook, source 'EN webinar 12.1' ----
+EN_WEBINAR = {
+    'title': 'One Real Process. One AI Agent. You Approve Everything.',
+    'start': '20270112T080000Z', 'end': '20270112T084500Z',  # Tue 12.1.2027, 10:00-10:45 Israel time (UTC+2) = 12:00 Dubai, 13:30 India, 16:00 Singapore
+    'details': 'Free live online webinar with Shaked Volozinski Lanes (TomiZ). The link to join will be emailed to you before the webinar. Bring one process in your business that you would like to hand to AI.',
+    'location': 'Online (link sent by email)',
+    'ics': '/files/tomiz-webinar-2027-01-12-en.ics',
+}
+EN_WEBINAR_PAGES = {
+    'landing': ('/en/webinar/', 'Free webinar: One Real Process. One AI Agent. You Approve Everything. · TomiZ', 'A free 45-minute live online session, Tue Jan 12, 2027: watch one real business process handed to an AI agent, with a human approving every step.'),
+    'thanks': ('/en/webinar/thanks/', "You're in! · One Real Process. One AI Agent. · TomiZ", 'Your webinar registration was received.'),
+}
+EN_GCAL = 'https://calendar.google.com/calendar/render?' + urllib.parse.urlencode({
+    'action': 'TEMPLATE', 'text': f'{EN_WEBINAR["title"]} · TomiZ webinar', 'dates': f'{EN_WEBINAR["start"]}/{EN_WEBINAR["end"]}',
+    'details': EN_WEBINAR['details'], 'location': EN_WEBINAR['location']})
+
+def en_ics():
+    esc = lambda t: t.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,')
+    lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TomiZ//Webinar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+             'BEGIN:VEVENT', 'UID:webinar-2027-01-12-en@tomizs.com', 'DTSTAMP:20261224T000000Z',
+             f'DTSTART:{EN_WEBINAR["start"]}', f'DTEND:{EN_WEBINAR["end"]}',
+             f'SUMMARY:{esc(EN_WEBINAR["title"] + " · TomiZ webinar")}', f'DESCRIPTION:{esc(EN_WEBINAR["details"])}',
+             f'LOCATION:{esc(EN_WEBINAR["location"])}', f'URL:{SITE}/en/webinar/',
+             'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:The TomiZ webinar starts in 30 minutes', 'TRIGGER:-PT30M', 'END:VALARM',
+             'END:VEVENT', 'END:VCALENDAR']
+    def fold(line):  # RFC 5545: lines of at most 75 octets
+        out, cur = [], ''
+        for ch in line:
+            if len((cur + ch).encode('utf-8')) > (75 if not out else 74):
+                out.append(cur); cur = ''
+            cur += ch
+        return '\r\n '.join(out + [cur])
+    return '\r\n'.join(fold(l) for l in lines) + '\r\n'
+
+for name, (path, title, desc) in EN_WEBINAR_PAGES.items():
+    write(path, landing(read(f'en/webinar/{name}.html'), title, desc, path, 'en', EN_GCAL, EN_WEBINAR['ics']))
+open(os.path.join(ROOT, EN_WEBINAR['ics'].strip('/')), 'w', encoding='utf-8', newline='').write(en_ics())
 
 # ---- TomiZ Club: sales page, thanks page and the members area (own sub-brand, always noindex, not in the sitemap) ----
 CLUB = json.loads(read('club/club.json'))
