@@ -82,7 +82,8 @@
     get() { try { return JSON.parse(localStorage.getItem('tomiz_club_src') || '{}'); } catch (e) { return {}; } },
     set(v) { try { localStorage.setItem('tomiz_club_src', JSON.stringify(v)); } catch (e) {} }
   };
-  const q = new URLSearchParams(location.search), found = {};
+  const QS = window.TOMIZ_QS || location.search; // /club/thanks/ cleans Hyp's reply off the address (src/hyp-return.html)
+  const q = new URLSearchParams(QS), found = {};
   KEYS.forEach(k => { if (q.get(k)) found[k] = q.get(k).slice(0, 80); });
   if (Object.keys(found).length) store.set(Object.assign(found, { at: Date.now() }));
   const src = store.get();
@@ -108,8 +109,8 @@
       let done = '';
       try { done = localStorage.getItem('tomiz_club_join') || ''; } catch (e) {}
       if (done !== id) {
-        const body = new URLSearchParams(location.search);
-        body.set('qs', location.search.slice(1, 1500));
+        const body = new URLSearchParams(QS);
+        body.set('qs', QS.slice(1, 1500));
         body.set('src', src.src || src.utm_source || 'direct');
         if (src.utm_campaign) body.set('campaign', src.utm_campaign);
         body.set('page', location.pathname);

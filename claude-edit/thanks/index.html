@@ -98,6 +98,22 @@
 .wb-host p:not(.wb-eyebrow){font-size:15px;margin-top:6px}
 .wb-host .wb-eyebrow{margin:0}
 </style>
+<!-- Hyp brings buyers here with their payment details (name, email, phone, ID) in the address. Keep them for this page's own
+     scripts (window.TOMIZ_QS) and clean the address BEFORE the Meta pixel below loads, so the details never reach Meta.
+     Source: src/hyp-return.html, on every page a buyer can land on after paying. -->
+<script>
+(function () {
+  var s = location.search, k = 'tomiz_hyp:' + location.pathname;
+  if (/[?&](Id|CCode|UserId|Fild\d|cell)=/i.test(s)) {
+    window.TOMIZ_QS = s;
+    try { sessionStorage.setItem(k, s); } catch (e) {} // this tab only, so a refresh still works
+    try { history.replaceState(null, '', location.pathname); } catch (e) { window.fbq = function () {}; } // can't clean: no pixel
+  } else {
+    var saved = ''; try { saved = sessionStorage.getItem(k) || ''; } catch (e) {}
+    window.TOMIZ_QS = s || saved;
+  }
+})();
+</script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -145,7 +161,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
 // After payment: tell Make once (status "paid"), so it sends the confirmation email with the link and notifies office@.
 // Works also when this device has no saved details (e.g. paid from a reminder email): then it sends what Hyp returns.
 (function () {
-  const q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(window.TOMIZ_QS);
   const hypId = q.get('Id') || '';
   let d = null;
   try { d = JSON.parse(localStorage.getItem('tomiz_purchase') || 'null'); } catch (e) {}

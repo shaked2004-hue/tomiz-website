@@ -414,6 +414,7 @@ def sales_page(body, title, desc, path, members=None):
         body = body.replace(k, v)
     for k, v in rep.items():  # TOP/FOOT carry placeholders of their own
         body = body.replace(k, v)
+    hyp = read('hyp-return.html') if path == '/club/thanks/' else ''  # clean Hyp's reply off the address before the pixel
     html = f'''<!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -435,7 +436,7 @@ def sales_page(body, title, desc, path, members=None):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/club.css">
-{pixel}</head>
+{hyp}{pixel}</head>
 <body class="cl">
 <a class="skip" href="#main">דילוג לתוכן</a>
 {banner}{body}

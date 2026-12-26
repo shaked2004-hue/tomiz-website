@@ -1,0 +1,16 @@
+<!-- Hyp brings buyers here with their payment details (name, email, phone, ID) in the address. Keep them for this page's own
+     scripts (window.TOMIZ_QS) and clean the address BEFORE the Meta pixel below loads, so the details never reach Meta.
+     Source: src/hyp-return.html, on every page a buyer can land on after paying. -->
+<script>
+(function () {
+  var s = location.search, k = 'tomiz_hyp:' + location.pathname;
+  if (/[?&](Id|CCode|UserId|Fild\d|cell)=/i.test(s)) {
+    window.TOMIZ_QS = s;
+    try { sessionStorage.setItem(k, s); } catch (e) {} // this tab only, so a refresh still works
+    try { history.replaceState(null, '', location.pathname); } catch (e) { window.fbq = function () {}; } // can't clean: no pixel
+  } else {
+    var saved = ''; try { saved = sessionStorage.getItem(k) || ''; } catch (e) {}
+    window.TOMIZ_QS = s || saved;
+  }
+})();
+</script>
