@@ -111,6 +111,24 @@
   }
 })();
 </script>
+<script src="/assets/store-data.js"></script>
+<script>
+// Store purchases: Hyp sends back the product name exactly as typed in its payment link (Info). Match it to a store product,
+// keep the reply in this tab only, and go to the store's thank-you page (its address stays clean too).
+(function () {
+  const q = new URLSearchParams(window.TOMIZ_QS), P = (window.TOMIZ_STORE || {}).products || {}, norm = s => (s || '').replace(/\s+/g, ' ').trim();
+  if (q.get('CCode') !== '0') return;
+  const info = norm(q.get('Info'));
+  let slug = Object.keys(P).find(k => info && norm(P[k].hyp_name) === info);
+  if (!slug && !info) { // no name came back: use what this device went to pay for, and only if the amount fits
+    try { const s = JSON.parse(localStorage.getItem('tomiz_store') || 'null');
+      if (s && P[s.slug] && Date.now() - s.at < 864e5 && parseFloat(q.get('Amount')) === P[s.slug].price) slug = s.slug; } catch (e) {}
+  }
+  if (!slug) return;
+  try { sessionStorage.setItem('tomiz_paid', JSON.stringify({ slug: slug, qs: window.TOMIZ_QS.slice(1) })); } catch (e) { return; }
+  window.TOMIZ_GO = 1; location.replace('/store/thanks/');
+})();
+</script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -133,6 +151,7 @@ src="https://www.facebook.com/tr?id=1639309097614341&ev=PageView&noscript=1"
 <script>
 // One success page for every Hyp payment: send each buyer to the thank-you page of what they just bought.
 (function () {
+  if (window.TOMIZ_GO) return;
   const PAGES = { 'ws-2512': '/ai-agents/thanks/', 'ce-1412': '/claude-edit/thanks/', 'ch-2012': '/challenge/thanks/' };
   try {
     const d = JSON.parse(localStorage.getItem('tomiz_purchase') || 'null');

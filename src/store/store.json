@@ -1,0 +1,24 @@
+{
+  "_note": "The digital store. One entry in `products` = one product: its card in /store/, its own page /store/<slug>/ and its place in the thank-you flow. published: false keeps the whole store out of a --live build (the draft build still shows it). delivery: true puts only the hidden after-payment page live (/store/thanks/, noindex, no links to it), so a payment made from a direct link is delivered. hyp_name must be exactly the product name typed in the Hyp payment link: Hyp sends it back after payment and that is how the site knows what was bought. pay_url empty = the buy button is off. hook: the Make webhook that emails the buyer the product. NEVER put a product's own link or content here: this repo is public. The delivery link lives only in Make.",
+  "published": false,
+  "delivery": true,
+  "terms_updated": "דצמבר 2026",
+  "hook": "https://hook.eu1.make.com/57s3irr3xpaxteqk0cvwjbn4y1cwj2ta",
+  "wa_number": "972525012413",
+  "products": [
+    {
+      "slug": "first-digital-product",
+      "status": "on",
+      "name": "המוצר הדיגיטלי הראשון שלכם עם AI",
+      "hyp_name": "המוצר הדיגיטלי הראשון שלכם עם AI",
+      "price": 47
+    },
+    {
+      "slug": "editing-studio",
+      "status": "on",
+      "name": "סטודיו העריכה שלכם עם AI",
+      "hyp_name": "סטודיו העריכה שלכם עם AI",
+      "price": 67
+    }
+  ]
+}
