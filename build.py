@@ -375,7 +375,7 @@ STAMP = ('<svg class="cl-stamp" viewBox="0 0 120 120"><defs><path id="clr" d="M6
          '<text direction="ltr" fill="#fff" font-family="Rubik,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5"><textPath href="#clr">TOMIZ CLUB • FOUNDING MEMBER • 2026 •</textPath></text>'
          '<text direction="ltr" unicode-bidi="bidi-override" x="60" y="68" text-anchor="middle" fill="#fff" font-family="Secular One,Rubik,sans-serif" font-size="24">69₪</text></svg>')
 TOP = '<div class="cl-top"><a class="cl-lock" href="/club/" aria-label="TomiZ Club"><img src="/assets/logo_dark.png" width="88" height="26" alt="TomiZ"><b>Club</b></a><a class="cl-ask" href="{{WA_ASK}}" target="_blank" rel="noopener">שאלה? וואטסאפ</a></div>'
-FOOT = '<footer class="cl-foot"><div class="wrap"><img src="/assets/logo_light.png" width="82" height="24" alt="TomiZ" loading="lazy"><span>TomiZ Club הוא קהילה של TomiZ · <a href="/">tomizs.com</a> · <a href="/club/terms/">תקנון וביטולים</a> · <a href="/privacy/">מדיניות פרטיות</a> · <a href="/accessibility/">הצהרת נגישות</a></span></div></footer>'
+FOOT = '<footer class="cl-foot"><div class="wrap"><img src="/assets/logo_light.png" width="82" height="24" alt="TomiZ" loading="lazy"><span>TomiZ Club הוא קהילה של TomiZ · עוסק מורשה 206075012 · <a href="/">tomizs.com</a> · <a href="/club/terms/">תקנון וביטולים</a> · <a href="/privacy/">מדיניות פרטיות</a> · <a href="/accessibility/">הצהרת נגישות</a></span></div></footer>'
 
 def sales_page(body, title, desc, path, members=None):
     banner = '' if LIVE else '<div class="draft">טיוטה לעיון · לא באוויר</div>\n'
@@ -531,7 +531,7 @@ def club_nav(current):
     return (f'<header class="cm-bar"><div class="wrap"><a class="cm-brand" href="/club/home/"><img src="/assets/logo_light.png" width="102" height="30" alt="TomiZ"><span>Club</span></a>'
             f'<a class="cm-me" href="/club/account/"{me}><span class="cm-avatar" data-f="initial" aria-hidden="true"></span>האזור שלי</a></div>'
             f'<nav class="cm-nav" aria-label="ניווט במועדון"><div class="wrap">{items}</div></nav></header>\n')
-CLUB_FOOT = '<footer class="wb-foot"><div class="wrap"><img src="/assets/logo_light.png" width="102" height="30" alt="TomiZ" loading="lazy"><span>© TomiZ · <a href="/club/terms/" target="_blank" rel="noopener">תקנון וביטולים</a> · <a href="/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="/accessibility/" target="_blank" rel="noopener">הצהרת נגישות</a></span></div></footer>'
+CLUB_FOOT = '<footer class="wb-foot"><div class="wrap"><img src="/assets/logo_light.png" width="102" height="30" alt="TomiZ" loading="lazy"><span>© TomiZ · עוסק מורשה 206075012 · <a href="/club/terms/" target="_blank" rel="noopener">תקנון וביטולים</a> · <a href="/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="/accessibility/" target="_blank" rel="noopener">הצהרת נגישות</a></span></div></footer>'
 def club_page(body, title, desc, name):
     banner = '<div class="draft">טיוטה לעיון · לא באוויר</div>\n' if CLUB_DRAFT or not LIVE else ''
     if name != 'login':  # member pages: shared nav, content shown only after the endpoint confirms an active member
