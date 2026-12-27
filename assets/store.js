@@ -13,7 +13,7 @@
   if (!line) return;
   // /thanks/ (Hyp's one success page) keeps the payment details in this tab only and sends the buyer here with a clean address.
   let d = null;
-  try { d = JSON.parse(sessionStorage.getItem('tomiz_paid') || 'null'); } catch (e) {}
+  try { d = JSON.parse(window.TOMIZ_PAID || sessionStorage.getItem('tomiz_paid') || 'null'); } catch (e) {}
   if (!d || !PRODUCTS[d.slug]) return;
   const p = PRODUCTS[d.slug], q = new URLSearchParams(d.qs), id = q.get('Id') || '', email = (q.get('Fild2') || '').trim();
   const okMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
@@ -23,7 +23,7 @@
   try { if (localStorage.getItem(key)) return; } catch (e) {}
   if (!S.hook || !id || q.get('CCode') !== '0') return;
   const body = new URLSearchParams({
-    product: d.slug, hypName: q.get('Info') || '', hypId: id, ccode: q.get('CCode') || '', amount: q.get('Amount') || '',
+    product: d.slug, hypName: d.by === 'amount' ? '' : p.hyp_name, matchedBy: d.by || 'name', hypId: id, ccode: q.get('CCode') || '', amount: q.get('Amount') || '',
     name: (q.get('Fild1') || '').replace(/\s+/g, ' ').trim(), email: okMail ? email : '', phone: q.get('cell') || '',
     // the full reply is passed on only when Hyp signs it, so that Make can check the signature with Hyp
     signed: q.get('Sign') ? d.qs : '', sentAt: new Date().toISOString()
