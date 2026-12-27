@@ -1,7 +1,8 @@
 {
-  "_note": "The digital store. One entry in `products` = one product: its card in /store/, its own page /store/<slug>/ and its place in the thank-you flow. published: false keeps the whole store out of a --live build (the draft build still shows it). delivery: true puts only the hidden after-payment page live (/store/thanks/, noindex, no links to it), so a payment made from a direct link is delivered. hyp_name must be exactly the product name typed in the Hyp payment link: Hyp sends it back after payment and that is how the site knows what was bought. pay_url empty = the buy button is off. hook: the Make webhook that emails the buyer the product. NEVER put a product's own link or content here: this repo is public. The delivery link lives only in Make.",
+  "_note": "The digital store. One entry in `products` = one product: its card in /store/, its own page /store/<slug>/ and its place in the thank-you flow. published: false keeps the whole store out of a --live build (the draft build still shows it). delivery: true puts only the hidden after-payment page live (/store/thanks/, noindex, no links to it), so a payment made from a direct link is delivered. pdf_ready: set true once the PDF links are in Make; until then the pages don't mention a PDF. hyp_name must be exactly the product name typed in the Hyp payment link: Hyp sends it back after payment and that is how the site knows what was bought. pay_url empty = the buy button is off. hook: the Make webhook that emails the buyer the product. NEVER put a product's own link or content here: this repo is public. The delivery link lives only in Make.",
   "published": false,
   "delivery": true,
+  "pdf_ready": false,
   "terms_updated": "דצמבר 2026",
   "hook": "https://hook.eu1.make.com/57s3irr3xpaxteqk0cvwjbn4y1cwj2ta",
   "wa_number": "972525012413",
@@ -11,14 +12,130 @@
       "status": "on",
       "name": "המוצר הדיגיטלי הראשון שלכם עם AI",
       "hyp_name": "המוצר הדיגיטלי הראשון שלכם עם AI",
-      "price": 47
+      "price": 47,
+      "pay_url": "https://pay.hyp.co.il/cgi-bin/yaadpay/yaadpay3ds.pl?Amount=47&Coin=1&FixTash=False&Info=%E4%EE%E5%F6%F8%20%E4%E3%E9%E2%E9%E8%EC%E9%20%E4%F8%E0%F9%E5%EF%20%F9%EC%EB%ED%20%F2%ED%20AI&Masof=4502559232&MoreData=True&PageLang=HEB&Postpone=False&SendHesh=True&ShowEngTashText=True&Tash=1&UTF8out=True&action=pay&freq=1&sendemail=True&signature=570bad71fbc35eab65ae97bb4b80634d0bafce65c10ac20987e603ace47ee67f",
+      "kind": "מדריך אינטראקטיבי",
+      "tags": [
+        "9 פרקים",
+        "פרומפטים להעתקה",
+        "כולל PDF"
+      ],
+      "short": "מהידע שכבר יש לכם בראש למוצר דיגיטלי מוכן למכירה: מדריך, ערכה או מיני קורס.",
+      "lead": "מהידע שכבר יש לכם בראש למוצר דיגיטלי מוכן למכירה: מדריך, ערכה או מיני קורס. בכל שלב יש פרומפט מוכן להעתקה, וכל פרק נגמר בתוצר.",
+      "cover": {
+        "label": "פרק 3",
+        "title": "מבנה שאנשים מסיימים",
+        "done": "תוכן עניינים עם תוצר לכל שלב"
+      },
+      "outcomes_title": "מה יהיה לכם בסוף",
+      "outcomes": [
+        "רעיון אחד למוצר, שבדקתם שיש לו קונים לפני שבניתם",
+        "מבנה שמוביל את הקונים לתוצאה אחת ברורה",
+        "טיוטה מלאה של התוכן, בקול שלכם",
+        "מוצר ארוז ובנוי, עם דרך לקבל תשלום ולשלוח אותו",
+        "דף מכירה, סרטון קצר ותוכנית לשבוע ההשקה"
+      ],
+      "inside_title": "מה יש בפנים",
+      "inside": [
+        "מיקוד: מה המוצר",
+        "בודקים שיש קונים",
+        "עיצוב: מבנה שאנשים מסיימים",
+        "כותבים את התוכן, בקול שלכם",
+        "אורזים את המוצר",
+        "דף המכירה",
+        "בונים ועורכים עם AI",
+        "השקה בשבוע אחד",
+        "אחרי המכירה הראשונה"
+      ],
+      "fit": "יש לכם ידע שאנשים שואלים אתכם עליו שוב ושוב, ואתם רוצים שהוא יעבוד בשבילכם גם כשאתם לא בפגישה.",
+      "notfit": "אתם מחפשים שמישהו יבנה את המוצר במקומכם. המדריך מוביל אתכם צעד אחרי צעד, והעבודה והידע הם שלכם.",
+      "need": "חשבון Claude או ChatGPT (גם החינמי מספיק לרוב השלבים), ומסמך אחד לשמור בו את מה שתכתבו.",
+      "faq": [
+        [
+          "איך מקבלים את המדריך?",
+          "אחרי התשלום נשלח אליכם מייל עם קישור למדריך ועם גרסת PDF. המייל נשלח לכתובת שתמלאו בעמוד התשלום, אז כדאי לבדוק שהיא נכונה."
+        ],
+        [
+          "אני לא טכנולוגי/ת. זה מתאים לי?",
+          "כן. אין קוד. מעתיקים פרומפט מוכן, משלימים את הפרטים שלכם ומדביקים."
+        ],
+        [
+          "אפשר לעבוד על המדריך מהטלפון?",
+          "כן, הוא נפתח בטלפון ובמחשב. לכתיבה ולבנייה של המוצר עצמו נוח יותר במחשב."
+        ],
+        [
+          "איך מקבלים חשבונית?",
+          "החשבונית נשלחת במייל אחרי התשלום, בנפרד מהמייל עם המדריך."
+        ]
+      ]
     },
     {
       "slug": "editing-studio",
       "status": "on",
       "name": "סטודיו העריכה שלכם עם AI",
       "hyp_name": "סטודיו העריכה שלכם עם AI",
-      "price": 67
+      "price": 67,
+      "pay_url": "https://pay.hyp.co.il/cgi-bin/yaadpay/yaadpay3ds.pl?Amount=67&Coin=1&FixTash=False&Info=%F1%E8%E5%E3%E9%E5%20%E4%F2%F8%E9%EB%E4%20%F9%EC%EB%ED%20%F2%ED%20AI&Masof=4502559232&MoreData=True&PageLang=HEB&Postpone=False&SendHesh=True&ShowEngTashText=True&Tash=1&UTF8out=True&action=pay&freq=1&sendemail=True&signature=032d5562e142956106e8d74613ca9141f55a0ac69cc2fffd18a623c17d5d502f",
+      "kind": "מדריך אינטראקטיבי",
+      "tags": [
+        "9 פרקים",
+        "פרומפטים להעתקה",
+        "כולל PDF"
+      ],
+      "requires": "צריך מחשב מק או Windows, ומנוי Claude בתשלום",
+      "short": "מצילום בטלפון לריל ערוך: חיתוכים, כתוביות בעברית, תנועה ומוזיקה, עם Claude.",
+      "lead": "מצילום גולמי בטלפון לריל ערוך: חיתוכים, כתוביות בעברית, תנועה ומוזיקה. בלי תוכנת עריכה ובלי קוד, ובסוף נשארת אצלכם שיטה שעובדת גם על הסרטון הבא.",
+      "cover": {
+        "art": "timeline",
+        "label": "פרק 5",
+        "title": "הקאט הראשון",
+        "done": "גרסה חתוכה, עם כתוביות בעברית"
+      },
+      "outcomes_title": "מה יהיה לכם בסוף",
+      "outcomes": [
+        "סטודיו עריכה שמוכן לעבודה על המחשב שלכם",
+        "פרופיל עריכה: הסגנון שלכם, כתוב בכללים ברורים",
+        "ריל אחד ערוך מהתחלה ועד הסוף, מצילום שלכם",
+        "3 סקילים ש-Claude מפעיל בכל סרטון חדש",
+        "חבילת פרסום: גרסה לפיד, סטוריז, קאבר וכיתוב"
+      ],
+      "inside_title": "מה יש בפנים",
+      "inside": [
+        "מקימים את הסטודיו",
+        "פרופיל העריכה שלכם",
+        "מצלמים כך שקל לערוך",
+        "סטוריבורד לפני שחותכים",
+        "הקאט הראשון",
+        "מתקנים כמו עורכים",
+        "תנועה, מסכים ומוזיקה",
+        "הופכים את זה לשיטה",
+        "מסרטון אחד לכמה, ולפרסום"
+      ],
+      "fit": "אתם מצלמים את עצמכם מדברים, והסרטונים נתקעים בטלפון כי אין מי שיערוך אותם.",
+      "notfit": "אתם רוצים לערוך רק מהטלפון, או עובדים עם חשבון Claude חינמי. העבודה נעשית במחשב, ודורשת מנוי בתשלום.",
+      "need": "מחשב מק או Windows, מנוי בתשלום ל-Claude וטלפון לצילום. המנוי ל-Claude נרכש בנפרד ולא כלול במחיר.",
+      "faq": [
+        [
+          "איך מקבלים את המדריך?",
+          "אחרי התשלום נשלח אליכם מייל עם קישור למדריך ועם גרסת PDF. המייל נשלח לכתובת שתמלאו בעמוד התשלום, אז כדאי לבדוק שהיא נכונה."
+        ],
+        [
+          "אפשר לעבוד עם חשבון Claude חינמי?",
+          "לא. העריכה נעשית בחלק של Claude שזמין רק במנוי בתשלום, אז כדאי לוודא שיש לכם מנוי לפני שקונים."
+        ],
+        [
+          "צריך לדעת לערוך או לכתוב קוד?",
+          "לא. מעתיקים פרומפט מוכן, Claude עושה את העבודה על המחשב שלכם, ואתם מאשרים ומתקנים במילים רגילות."
+        ],
+        [
+          "אפשר לעבוד מהטלפון?",
+          "מצלמים בטלפון, אבל העריכה עצמה נעשית במחשב מק או Windows."
+        ],
+        [
+          "איך מקבלים חשבונית?",
+          "החשבונית נשלחת במייל אחרי התשלום, בנפרד מהמייל עם המדריך."
+        ]
+      ]
     }
   ]
 }
