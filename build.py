@@ -666,6 +666,24 @@ def store_build():
 </div>''', f'{p["name"]} · TomiZ', p['short'])
     ask = 'היי שקד, אני רוצה לבטל עסקה באתר.\nשם מלא: \nמה קניתי: \nתאריך הרכישה: \nמייל או טלפון שמסרתי בתשלום: '
     mail = 'mailto:office@tomizs.com?' + urllib.parse.urlencode({'subject': 'בקשה לביטול עסקה', 'body': ask.replace('\n', '\r\n')}, quote_via=urllib.parse.quote).replace('&', '&amp;')
+    # /store/go/<slug>/: the ad's address. It goes straight on to the Hyp payment page. Meta adds ?fbclid=... to every ad link,
+    # and Hyp rejects a signed payment link with any extra parameter ("שגיאת אימות"), so ads must never link to Hyp itself.
+    for p in STORE_ITEMS:
+        if not p.get('pay_url'): continue
+        u = json.dumps(p['pay_url']); s = json.dumps(p['slug']); pix = META_PIXEL if LIVE else ''
+        write(f'/store/go/{p["slug"]}/', f'''<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>מעבר לתשלום · TomiZ</title>
+{pix}<script>
+try{{localStorage.setItem('tomiz_store',JSON.stringify({{slug:{s},at:Date.now()}}))}}catch(e){{}}
+if(window.fbq)fbq('track','InitiateCheckout',{{content_name:{s},value:{p["price"]},currency:'ILS'}});
+setTimeout(function(){{location.replace({u})}},500);
+</script></head>
+<body style="font-family:Rubik,Arial,sans-serif;text-align:center;padding:40px 16px;background:#F9F7F2;color:#2D5A52">
+<p>מעבירים אתכם לעמוד התשלום המאובטח...</p>
+<p><a href="{p["pay_url"].replace('&', '&amp;')}">לא עבר? לחצו כאן</a></p>
+</body></html>
+''')
     put('/store/cancel/', read('store/cancel.html').replace('{{MAIL_CANCEL}}', mail).replace('{{WA_CANCEL}}', wa(ask)), 'ביטול עסקה · TomiZ', 'בקשה לביטול רכישה באתר TomiZ, במייל או בוואטסאפ.')
     put('/store/terms/', read('store/terms.html').replace('{{BIZNUM}}', BIZNUM).replace('{{UPDATED}}', STORE.get('terms_updated', '')), 'תנאי רכישה וביטולים · TomiZ', 'תנאי הרכישה, המשלוח הדיגיטלי והביטולים בחנות של TomiZ.')
     return out
